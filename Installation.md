@@ -105,6 +105,6 @@ pip uninstall magidict
 
 ## Next Steps
 
-- [[Quick Start Guide](https://claude.ai/chat/Quick-Start-Guide)](Quick-Start-Guide)
-- [[API Reference](https://claude.ai/chat/API-Reference)](API-Reference)
-- [[Caveats and Limitations](https://claude.ai/chat/Caveats-and-Limitations)](Caveats-and-Limitations)
+- [Quick Start Guide](Quick-Start-Guide)
+- [API Reference](API-Reference)
+- [Caveats and Limitations](Caveats-and-Limitations)
