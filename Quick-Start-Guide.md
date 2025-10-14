@@ -99,7 +99,7 @@ print(md['user', 'settings', 'theme']) # MagiDict({})
 
 ---
 
-## 🧩 Handling Missing or `None` Values
+## Handling Missing or `None` Values
 
 `MagiDict` protects you from `NoneType` errors:
 
