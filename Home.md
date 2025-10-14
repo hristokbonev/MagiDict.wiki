@@ -24,7 +24,7 @@ print(md.user.settings.theme.dark_mode)  # MagiDict({})
 ## Navigation
 
 ### Getting Started
-- **[[Installation](https://claude.ai/chat/Installation)](Installation)** - How to install MagiDict
+- **[[Installation]](Installation)** - How to install MagiDict
 - **[[Quick Start Guide](https://claude.ai/chat/Quick-Start-Guide)](Quick-Start-Guide)** - Your first steps with MagiDict
 - **[[Basic Usage](https://claude.ai/chat/Basic-Usage)](Basic-Usage)** - Common patterns and examples
 
