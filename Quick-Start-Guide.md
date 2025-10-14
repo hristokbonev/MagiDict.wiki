@@ -138,7 +138,7 @@ md.mg('1-key')  # Same as md.mget('1-key')
 
 ---
 
-## 🔄 Converting Back to a Standard Dict
+## Converting Back to a Standard Dict
 
 When you’re done and need a regular `dict` again:
 
