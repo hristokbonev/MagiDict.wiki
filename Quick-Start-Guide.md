@@ -1,11 +1,5 @@
-Here’s a well-structured **Quick Start Guide** page for your MagiDict wiki — consistent with your main page’s tone, formatting, and section layout:
-
----
 
 # Quick Start Guide ⚡
-
-Welcome to **MagiDict** — your new favorite way to access nested data without the endless `.get()` chains!
-This guide walks you through installing, creating, and using your first `MagiDict` in just a few minutes.
 
 ---
 
