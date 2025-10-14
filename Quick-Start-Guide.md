@@ -1,9 +1,9 @@
 
-# Quick Start Guide ⚡
+# Quick Start Guide 
 
 ---
 
-## 🧙‍♂️ Installation
+## Installation
 
 You can install MagiDict directly from PyPI:
 
@@ -19,7 +19,7 @@ from magidict import MagiDict
 
 ---
 
-## 🚀 Creating Your First MagiDict
+## Creating Your First MagiDict
 
 Create a `MagiDict` just like a normal dictionary:
 
@@ -40,7 +40,7 @@ That’s it — you now have a fully functional `MagiDict`!
 
 ---
 
-## ✨ Accessing Data with Magic
+## Accessing Data with Magic
 
 ### 1. Attribute-Style Access
 
@@ -70,7 +70,7 @@ else:
 
 ---
 
-## 🪄 Mixed Access Patterns
+## Mixed Access Patterns
 
 ### Bracket Access Still Works
 
@@ -118,7 +118,7 @@ print(none(md.user.nickname))  # None
 
 ---
 
-## 🪶 Safe Access with `mget()`
+## Safe Access with `mget()`
 
 When you need to access keys that aren’t valid attribute names or want a default value:
 
@@ -149,7 +149,7 @@ print(type(data))  # <class 'dict'>
 
 ---
 
-## 💡 Example: Safe Configuration Access
+## Example: Safe Configuration Access
 
 ```python
 config = MagiDict({
@@ -167,7 +167,7 @@ print(host)  # 'localhost'
 
 ---
 
-## 🧠 Summary
+## Summary
 
 ✅ Safe, chainable attribute access
 ✅ Works seamlessly with dict syntax
@@ -177,7 +177,7 @@ print(host)  # 'localhost'
 
 ---
 
-## 🔗 Next Steps
+## Next Steps
 
 * Learn more about **[[Attribute Access](https://chatgpt.com/c/Attribute-Access)](Attribute-Access)** and **[[Safe Access Methods](https://chatgpt.com/c/Safe-Access-Methods)](Safe-Access-Methods)**
 * Explore **[[Advanced Access Patterns](https://chatgpt.com/c/Advanced-Access-Patterns)](Advanced-Access-Patterns)**
