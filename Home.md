@@ -45,15 +45,15 @@ print(md.user.settings.theme.dark_mode)  # MagiDict({})
 - **[Caveats and Limitations](Caveats-and-Limitations)**
 
 ### Guides
-- **[[Best Practices](https://claude.ai/chat/Best-Practices)](Best-Practices)** - Recommended usage patterns
-- **[[Performance Guide](https://claude.ai/chat/Performance-Guide)](Performance-Guide)** - Optimization tips and benchmarks
-- **[[Migration Guide](https://claude.ai/chat/Migration-Guide)](Migration-Guide)** - Moving from dict or other libraries
-- **[[Troubleshooting](https://claude.ai/chat/Troubleshooting)](Troubleshooting)** - Common issues and solutions
+- **[Best Practices](Best-Practices)**
+- **[Performance Guide](Performance-Guide)**
+- **[Migration Guide](Migration-Guide)**
+- **[Troubleshooting](Troubleshooting)**
 
 ### Use Cases
-- **[[Configuration Management](https://claude.ai/chat/Use-Case-Configuration)](Use-Case-Configuration)** - Managing config files
-- **[[API Response Handling](https://claude.ai/chat/Use-Case-API-Responses)](Use-Case-API-Responses)** - Working with JSON APIs
-- **[[Data Exploration](https://claude.ai/chat/Use-Case-Data-Exploration)](Use-Case-Data-Exploration)** - Interactive data analysis
+- **[Configuration Management](Use-Case-Configuration)**
+- **[API Response Handling](Use-Case-API-Responses)**
+- **[Data Exploration](Use-Case-Data-Exploration)**
 
 ## Why MagiDict?
 
