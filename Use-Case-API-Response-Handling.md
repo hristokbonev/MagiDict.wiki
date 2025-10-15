@@ -626,5 +626,5 @@ def to_app_format(api_data):
 ## See Also
 
 - [Basic Usage](Basic-Usage)
-- [Use Case: Configuration](Use-Case-Configuration)
+- [Use Case Configuration](Use-Case-Configuration)
 - [Best Practices](Best-Practices)
