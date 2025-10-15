@@ -172,6 +172,6 @@ Each method works seamlessly together — you choose between **strictness** and 
 
 ## Next Steps
 
-* Learn more about **[[Safe Access Methods](https://chatgpt.com/c/Safe-Access-Methods)](Safe-Access-Methods)** for controlled fallbacks
-* Explore **[[Recursive Conversion](https://chatgpt.com/c/Recursive-Conversion)](Recursive-Conversion)** to understand how MagiDict handles nested structures
-* Read about **[[Working with Collections](https://chatgpt.com/c/Working-with-Collections)](Working-with-Collections)** for lists, tuples, and sets
+* Learn more about **[Safe Access Methods](Safe-Access-Methods)** for controlled fallbacks
+* Explore **[Recursive Conversion](Recursive-Conversion)** to understand how MagiDict handles nested structures
+* Read about **[Working with Collections](Working-with-Collections)** for lists, tuples, and sets
