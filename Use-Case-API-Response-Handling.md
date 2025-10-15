@@ -625,6 +625,6 @@ def to_app_format(api_data):
 
 ## See Also
 
-- [[Basic Usage](https://claude.ai/chat/Basic-Usage)](Basic-Usage)
-- [[Use Case: Configuration](https://claude.ai/chat/Use-Case-Configuration)](Use-Case-Configuration)
-- [[Best Practices](https://claude.ai/chat/Best-Practices)](Best-Practices)
+- [Basic Usage](Basic-Usage)
+- [Use Case: Configuration](Use-Case-Configuration)
+- [Best Practices](Best-Practices)
