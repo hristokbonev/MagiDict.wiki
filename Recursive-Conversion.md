@@ -208,6 +208,6 @@ Recursive conversion keeps the experience consistent and safe — no matter how 
 
 ## Next Steps
 
-* Explore **[[Working with Collections](https://chatgpt.com/c/Working-with-Collections)](Working-with-Collections)** to learn how MagiDict handles sequences
-* Learn how to **[[Convert Back to Dict](https://chatgpt.com/c/Converting-Back-to-Dict)](Converting-Back-to-Dict)** with `disenchant()`
-* Dive into **[[Circular References](https://chatgpt.com/c/Circular-References)](Circular-References)** for more on complex data handling
+* Explore **[Working with Collections](Working-with-Collections)** to learn how MagiDict handles sequences
+* Learn how to **[Convert Back to Dict](Converting-Back-to-Dict)** with `disenchant()`
+* Dive into **[Circular References](Circular-References)** for more on complex data handling
