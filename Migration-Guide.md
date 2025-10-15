@@ -265,6 +265,6 @@ Get-ChildItem -Recurse -Include *.py |
 
 ## Next Steps
 
-* Learn **[[Safe Access Methods](https://chatgpt.com/c/Safe-Access-Methods)](Safe-Access-Methods)** for reliable lookups
-* Check **[[Converting Back to Dict](https://chatgpt.com/c/Converting-Back-to-Dict)](Converting-Back-to-Dict)** for export patterns
-* Review **[[Best Practices](https://chatgpt.com/c/Best-Practices)](Best-Practices)** for clean and consistent use
+* Learn **[Safe Access Methods](Safe-Access-Methods)** for reliable lookups
+* Check **[Converting Back to Dict](Converting-Back-to-Dict)** for export patterns
+* Review **[Best Practices](Best-Practices)** for clean and consistent use
