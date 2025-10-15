@@ -220,6 +220,6 @@ This “enchant → manipulate → disenchant” flow lets you easily move betwe
 
 ## Next Steps
 
-* Read **[[Converting Back to Dict](https://chatgpt.com/c/Converting-Back-to-Dict)](Converting-Back-to-Dict)** for details on `disenchant()`
-* Learn about **[[Safe Access Methods](https://chatgpt.com/c/Safe-Access-Methods)](Safe-Access-Methods)** and the `none()` function
-* Explore **[[Serialization](https://chatgpt.com/c/Serialization)](Serialization)** for saving and restoring MagiDicts
+* Read **[Converting Back to Dict](Converting-Back-to-Dict)** for details on `disenchant()`
+* Learn about **[Safe Access Methods](Safe-Access-Methods)** and the `none()` function
+* Explore **[Serialization](Serialization)** for saving and restoring MagiDicts
