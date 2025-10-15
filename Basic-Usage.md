@@ -196,6 +196,6 @@ empty['theme'] = 'dark'  # ❌ TypeError
 
 ## Next Steps
 
-* Explore **[[Attribute Access](https://chatgpt.com/c/Attribute-Access)](Attribute-Access)** for detailed rules
-* Learn about **[[Safe Access Methods](https://chatgpt.com/c/Safe-Access-Methods)](Safe-Access-Methods)** for better error handling
-* See how MagiDict works with **[[Collections](https://chatgpt.com/c/Working-with-Collections)](Working-with-Collections)** and lists
+* Explore **[Attribute Access](Attribute-Access)** for detailed rules
+* Learn about **[Safe Access Methods](Safe-Access-Methods)** for better error handling
+* See how MagiDict works with **[Collections](Working-with-Collections)** and lists
