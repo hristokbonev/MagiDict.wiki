@@ -185,6 +185,6 @@ This pattern is perfect for saving and restoring configurations, API responses, 
 
 ## 🔗 Next Steps
 
-* Learn about **[[Circular References](https://chatgpt.com/c/Circular-References)](Circular-References)** to see how MagiDict preserves reference integrity
-* Explore **[[Converting Back to Dict](https://chatgpt.com/c/Converting-Back-to-Dict)](Converting-Back-to-Dict)** for detailed examples
-* See the **[[Performance Guide](https://chatgpt.com/c/Performance-Guide)](Performance-Guide)** for optimization tips when serializing large structures
+* Learn about **[Circular References](Circular-References)** to see how MagiDict preserves reference integrity
+* Explore **[Converting Back to Dict](Converting-Back-to-Dict)** for detailed examples
+* See the **[Performance Guide](Performance-Guide)** for optimization tips when serializing large structures
