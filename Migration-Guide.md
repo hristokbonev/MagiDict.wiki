@@ -132,7 +132,7 @@ plain = data.disenchant()
 
 ---
 
-## 🪄 Migrating from Other Libraries
+## Migrating from Other Libraries
 
 If you’ve been using similar tools like **DotMap**, **Box**, or **AttrDict**,
 MagiDict offers similar convenience — but with more **safety**, **type integrity**, and **recursion handling**.
