@@ -201,6 +201,6 @@ Even if entire sections of your data are missing or `None`, your code will never
 
 ## Next Steps
 
-* Learn about **[[Recursive Conversion](https://chatgpt.com/c/Recursive-Conversion)](Recursive-Conversion)** to see how MagiDict handles nested structures automatically
-* Explore **[[Working with Collections](https://chatgpt.com/c/Working-with-Collections)](Working-with-Collections)** for lists, tuples, and sequences
-* Check out **[[Converting Back to Dict](https://chatgpt.com/c/Converting-Back-to-Dict)](Converting-Back-to-Dict)** to switch back to standard Python dicts?
+* Learn about **[Recursive Conversion](Recursive-Conversion)** to see how MagiDict handles nested structures automatically
+* Explore **[Working with Collections](Working-with-Collections)** for lists, tuples, and sequences
+* Check out **[Converting Back to Dict](Converting-Back-to-Dict)** to switch back to standard Python dicts?
