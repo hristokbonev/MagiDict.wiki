@@ -219,6 +219,6 @@ Keep MagiDict’s internal operations lightweight for production.
 
 ## Next Steps
 
-* Learn about **[[Circular References](https://chatgpt.com/c/Circular-References)](Circular-References)** to see how MagiDict prevents recursion errors
-* See **[[Converting Back to Dict](https://chatgpt.com/c/Converting-Back-to-Dict)](Converting-Back-to-Dict)** for efficient disenchantment
-* Review **[[Best Practices](https://chatgpt.com/c/Best-Practices)](Best-Practices)** to balance readability and performance
+* Learn about **[Circular References](Circular-References)** to see how MagiDict prevents recursion errors
+* See **[Converting Back to Dict](Converting-Back-to-Dict)** for efficient disenchantment
+* Review **[Best Practices](Best-Practices)** to balance readability and performance
