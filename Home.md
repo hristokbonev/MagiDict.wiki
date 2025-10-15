@@ -52,7 +52,7 @@ print(md.user.settings.theme.dark_mode)  # MagiDict({})
 
 ### Use Cases
 - **[Configuration Management](Use-Case-Configuration-Management)**
-- **[API Response Handling](Use-Case-API-Responses)**
+- **[API Response Handling](Use-Case-API-Response-Handling)**
 - **[Data Exploration](Use-Case-Data-Exploration)**
 
 ## Why MagiDict?
