@@ -204,6 +204,6 @@ Keanu - Actor
 
 ## Next Steps
 
-* Learn about **[[Serialization](https://chatgpt.com/c/Serialization)](Serialization)** for saving and loading MagiDict objects
-* Explore **[[Circular References](https://chatgpt.com/c/Circular-References)](Circular-References)** to see how MagiDict handles recursive data
-* See how to **[[Convert Back to Dict](https://chatgpt.com/c/Converting-Back-to-Dict)](Converting-Back-to-Dict)** with `disenchant()`
+* Learn about **[Serialization](Serialization)** for saving and loading MagiDict objects
+* Explore **[Circular References](Circular-References)** to see how MagiDict handles recursive data
+* See how to **[Convert Back to Dict](Converting-Back-to-Dict)** with `disenchant()`
