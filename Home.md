@@ -29,21 +29,20 @@ print(md.user.settings.theme.dark_mode)  # MagiDict({})
 - **[Basic Usage](Basic-Usage)**
 
 ### Core Features
-- **[[Attribute Access](https://claude.ai/chat/Attribute-Access)](Attribute-Access)** - Dot notation and safe navigation
-- **[[Advanced Access Patterns](https://claude.ai/chat/Advanced-Access-Patterns)](Advanced-Access-Patterns)** - Brackets, tuples, and nested access
-- **[[Safe Access Methods](https://claude.ai/chat/Safe-Access-Methods)](Safe-Access-Methods)** - Using `mget()` and handling None values
-- **[[Recursive Conversion](https://claude.ai/chat/Recursive-Conversion)](Recursive-Conversion)** - Automatic nested dict conversion
-
+- **[Attribute Access](Attribute-Access)**
+- **[Advanced Access Patterns](Advanced-Access-Patterns)**
+- **[Safe Access Methods](Safe-Access-Methods)**
+- **[Recursive Conversion](Recursive-Conversion)**
 ### Advanced Topics
-- **[[Working with Collections](https://claude.ai/chat/Working-with-Collections)](Working-with-Collections)** - Lists, tuples, and sequences
-- **[[Serialization](https://claude.ai/chat/Serialization)](Serialization)** - JSON, pickle, and deep copy support
-- **[[Circular References](https://claude.ai/chat/Circular-References)](Circular-References)** - Handling complex data structures
-- **[[Converting Back to Dict](https://claude.ai/chat/Converting-Back-to-Dict)](Converting-Back-to-Dict)** - Using `disenchant()`
+- **[Working with Collections](Working-with-Collections)**
+- **[Serialization](Serialization)**
+- **[Circular References](Circular-References)**
+- **[Converting Back to Dict](Converting-Back-to-Dict)**
 
 ### Reference
-- **[[API Reference](https://claude.ai/chat/API-Reference)](API-Reference)** - Complete method documentation
-- **[[Utility Functions](https://claude.ai/chat/Utility-Functions)](Utility-Functions)** - Helper functions and tools
-- **[[Caveats and Limitations](https://claude.ai/chat/Caveats-and-Limitations)](Caveats-and-Limitations)** - Important things to know
+- **[API Reference](API-Reference)**
+- **[Utility Functions](Utility-Functions)**
+- **[Caveats and Limitations](Caveats-and-Limitations)**
 
 ### Guides
 - **[[Best Practices](https://claude.ai/chat/Best-Practices)](Best-Practices)** - Recommended usage patterns
