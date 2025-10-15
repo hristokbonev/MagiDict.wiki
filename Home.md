@@ -86,10 +86,10 @@ host = config.database.connection.host or 'unknown'
 
 ## Quick Links
 
-- **[[GitHub Repository](https://github.com/hristokbonev/MagiDict)](https://github.com/hristokbonev/MagiDict)**
-- **[[PyPI Package](https://pypi.org/project/magidict/)](https://pypi.org/project/magidict/)**
-- **[[Performance Benchmarks](https://hristokbonev.github.io/magidict/)](https://hristokbonev.github.io/magidict/)**
-- **[[Issue Tracker](https://github.com/hristokbonev/MagiDict/issues)](https://github.com/hristokbonev/MagiDict/issues)**
+- **[GitHub Repository](https://github.com/hristokbonev/MagiDict)**
+- **[PyPI Package](https://pypi.org/project/magidict/)**
+- **[Performance Benchmarks](https://hristokbonev.github.io/magidict/)**
+- **[Issue Tracker](https://github.com/hristokbonev/MagiDict/issues)**
 
 ## Community & Support
 
