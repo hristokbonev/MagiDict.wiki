@@ -61,7 +61,7 @@ Same behavior — but far more readable and safe.
 
 ---
 
-## 🧙‍♂️ Attribute Access vs. `.get()`
+## Attribute Access vs. `.get()`
 
 MagiDict replaces long `.get()` chains with **dot notation**, but all dict methods still work.
 
