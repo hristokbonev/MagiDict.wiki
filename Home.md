@@ -98,7 +98,7 @@ host = config.database.connection.host or 'unknown'
 
 ## Version Information
 
-This wiki is maintained for the latest stable version of MagiDict. Check the [releases page](https://github.com/hristokbonev/MagiDict/releases)(https://github.com/hristokbonev/MagiDict/releases) for version-specific information.
+This wiki is maintained for the latest stable version of MagiDict. Check the [releases page](https://github.com/hristokbonev/MagiDict/releases) for version-specific information.
 
 ---
 
