@@ -575,6 +575,6 @@ if config.is_debug:
 
 ## See Also
 
-- [[Basic Usage](https://claude.ai/chat/Basic-Usage)](Basic-Usage)
-- [[API Reference](https://claude.ai/chat/API-Reference)](API-Reference)
-- [[Best Practices](https://claude.ai/chat/Best-Practices)](Best-Practices)
+- [Basic Usage](Basic-Usage)
+- [API Reference](API-Reference)
+- [Best Practices](Best-Practices)
