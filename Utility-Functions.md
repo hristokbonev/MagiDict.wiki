@@ -1,3 +1,26 @@
+# Utility Functions
+
+MagiDict includes several **helper functions** that make it easy to convert between standard dictionaries, safely extract values, and work with JSON data.
+These utilities complement the core `MagiDict` class, ensuring smooth transitions between “enchanted” and normal Python objects.
+
+---
+
+## Overview
+
+The MagiDict package exports a small but powerful set of utility functions:
+
+| Function        | Purpose                                                                    |
+| --------------- | -------------------------------------------------------------------------- |
+| `enchant(d)`    | Converts a standard dict into a MagiDict                                   |
+| `disenchant()`  | Converts a MagiDict (and nested ones) back into a dict                     |
+| `magi_loads(s)` | Loads a JSON string into a MagiDict                                        |
+| `magi_load(fp)` | Loads a JSON file into a MagiDict                                          |
+| `none(obj)`     | Converts empty MagiDicts (from missing keys or None) back to actual `None` |
+
+Each of these utilities integrates seamlessly with the rest of the MagiDict ecosystem.
+
+---
+
 ## `enchant(d)`
 
 ### Description
@@ -132,7 +155,7 @@ print(none(md.settings))      # {'theme': 'dark'}
 
 ---
 
-## Common Workflow Example
+## 🧠 Common Workflow Example
 
 Here’s how these utilities often work together:
 
@@ -163,7 +186,7 @@ This “enchant → manipulate → disenchant” flow lets you easily move betwe
 
 ---
 
-## ⚙️ Error Handling & Edge Cases
+## Error Handling & Edge Cases
 
 | Scenario                              | Behavior                       |
 | ------------------------------------- | ------------------------------ |
@@ -183,7 +206,7 @@ This “enchant → manipulate → disenchant” flow lets you easily move betwe
 
 ---
 
-## 🧾 Summary
+## Summary
 
 | Function            | Description                   |
 | ------------------- | ----------------------------- |
