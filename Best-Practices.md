@@ -227,6 +227,6 @@ If you need to process large datasets repeatedly:
 
 ## Next Steps
 
-* Deepen your understanding with **[[Performance Guide](https://chatgpt.com/c/Performance-Guide)](Performance-Guide)**
-* Learn about **[[Safe Access Methods](https://chatgpt.com/c/Safe-Access-Methods)](Safe-Access-Methods)** for advanced error handling
-* Explore **[[Serialization](https://chatgpt.com/c/Serialization)](Serialization)** for storing and restoring data safely
+* Deepen your understanding with **[Performance Guide](Performance-Guide)**
+* Learn about **[Safe Access Methods](Safe-Access-Methods)** for advanced error handling
+* Explore **[Serialization](Serialization)** for storing and restoring data safely
