@@ -182,7 +182,3 @@ print(host)  # 'localhost'
 * Learn more about **[[Attribute Access](https://chatgpt.com/c/Attribute-Access)](Attribute-Access)** and **[[Safe Access Methods](https://chatgpt.com/c/Safe-Access-Methods)](Safe-Access-Methods)**
 * Explore **[[Advanced Access Patterns](https://chatgpt.com/c/Advanced-Access-Patterns)](Advanced-Access-Patterns)**
 * Dive into **[[Recursive Conversion](https://chatgpt.com/c/Recursive-Conversion)](Recursive-Conversion)** to understand how MagiDict handles nested structures
-
----
-
-Would you like me to format this in Markdown optimized for GitHub Wiki (with internal wiki links, badges, and consistent spacing)? I can provide the final `.md` version ready for upload.
