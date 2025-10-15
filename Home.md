@@ -93,9 +93,8 @@ host = config.database.connection.host or 'unknown'
 
 ## Community & Support
 
-- Found a bug? [[Open an issue](https://github.com/hristokbonev/MagiDict/issues/new)](https://github.com/hristokbonev/MagiDict/issues/new)
-- Have a question? Check the [[Troubleshooting](https://claude.ai/chat/Troubleshooting)](Troubleshooting) guide
-- Want to contribute? See our [[Contributing Guidelines](https://github.com/hristokbonev/MagiDict/blob/main/CONTRIBUTING.md)](https://github.com/hristokbonev/MagiDict/blob/main/CONTRIBUTING.md)
+- Found a bug? [Open an issue](https://github.com/hristokbonev/MagiDict/issues/new)]
+- Have a question? Check the [Troubleshooting](Troubleshooting) guide
 
 ## Version Information
 
