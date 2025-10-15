@@ -476,6 +476,6 @@ Before using MagiDict, ensure:
 
 ## Next Steps
 
-- Review [[Best Practices](https://claude.ai/chat/Best-Practices)](Best-Practices) for optimal usage
-- Check [[Troubleshooting](https://claude.ai/chat/Troubleshooting)](Troubleshooting) for common issues
-- See [[Performance Guide](https://claude.ai/chat/Performance-Guide)](Performance-Guide) for optimization tips
+- Review [Best Practices](Best-Practices) for optimal usage
+- Check [Troubleshooting](Troubleshooting) for common issues
+- See [Performance Guide](Performance-Guide) for optimization tips
