@@ -51,7 +51,7 @@ print(md.user.settings.theme.dark_mode)  # MagiDict({})
 - **[Troubleshooting](Troubleshooting)**
 
 ### Use Cases
-- **[Configuration Management](Use-Case-Configuration)**
+- **[Configuration Management](Use-Case-Configuration-Management)**
 - **[API Response Handling](Use-Case-API-Responses)**
 - **[Data Exploration](Use-Case-Data-Exploration)**
 
