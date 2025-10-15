@@ -126,17 +126,8 @@ Lists / sequences | Indexable, iterable like Python lists
 Updating / merging | update() works on nested structures
 Exporting for analysis | .disenchant() to plain dict
 
+## Next Steps
 
-<hr>
-<h2> Next Steps</h2>
-<ul>
-<li>
-<p>Check <strong>[Safe Access Methods](Safe-Access-Methods)</strong> for reliable missing key handling</p>
-</li>
-<li>
-<p>Learn <strong>[Working with Collections](Working-with-Collections)</strong> for nested list and sequence operations</p>
-</li>
-<li>
-<p>Explore <strong>[Performance Guide](Performance-Guide)</strong> for optimizing large datasets</p>
-</li>
-</ul>
+- Check [Safe Access Methods](Safe-Access-Methods) for reliable missing key handling
+- Learn [Working with Collections](Working-with-Collections) for nested list and sequence operations
+- Explore [Performance Guide](Performance-Guide) for optimizing large datasets
