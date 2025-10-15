@@ -210,5 +210,5 @@ You can freely move between both worlds whenever needed — safe and reversible.
 ## Next Steps
 
 * Learn how **[Serialization](Serialization)** builds on `disenchant()`
-* Explore **[[Circular References](https://chatgpt.com/c/Circular-References)](Circular-References)** to understand safe reference handling
-* Review **[[Safe Access Methods](https://chatgpt.com/c/Safe-Access-Methods)](Safe-Access-Methods)** to keep your code error-free
+* Explore **[Circular References](Circular-References)** to understand safe reference handling
+* Review **[Safe Access Methods](Safe-Access-Methods)** to keep your code error-free
