@@ -380,15 +380,14 @@ pickle.dumps(md)      # Works ✓
 ## Still Stuck?
 
 1. **Check documentation:**
-   - [[Caveats and Limitations](https://claude.ai/chat/Caveats-and-Limitations)](Caveats-and-Limitations)
-   - [[API Reference](https://claude.ai/chat/API-Reference)](API-Reference)
-   - [[Best Practices](https://claude.ai/chat/Best-Practices)](Best-Practices)
+   - [Caveats and Limitations](Caveats-and-Limitations)
+   - [API Reference](API-Reference)
+   - [Best Practices](Best-Practices)
 
 2. **Search issues:**
-   - [[GitHub Issues](https://github.com/hristokbonev/MagiDict/issues)](https://github.com/hristokbonev/MagiDict/issues)
-
+   - [GitHub Issues](https://github.com/hristokbonev/MagiDict/issues)
 3. **Report bug:**
-   - [[New Issue](https://github.com/hristokbonev/MagiDict/issues/new)](https://github.com/hristokbonev/MagiDict/issues/new)
+   - [New Issue](https://github.com/hristokbonev/MagiDict/issues/new)
 
 4. **Check version:**
    ```python
