@@ -93,12 +93,12 @@ host = config.database.connection.host or 'unknown'
 
 ## Community & Support
 
-- Found a bug? [Open an issue](https://github.com/hristokbonev/MagiDict/issues/new)]
+- Found a bug? [Open an issue](https://github.com/hristokbonev/MagiDict/issues/new)
 - Have a question? Check the [Troubleshooting](Troubleshooting) guide
 
 ## Version Information
 
-This wiki is maintained for the latest stable version of MagiDict. Check the [[releases page](https://github.com/hristokbonev/MagiDict/releases)](https://github.com/hristokbonev/MagiDict/releases) for version-specific information.
+This wiki is maintained for the latest stable version of MagiDict. Check the [releases page](https://github.com/hristokbonev/MagiDict/releases)(https://github.com/hristokbonev/MagiDict/releases) for version-specific information.
 
 ---
 
