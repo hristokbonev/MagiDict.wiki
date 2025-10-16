@@ -1,6 +1,6 @@
 # Safe Access Methods
 
-MagiDict was built to make working with nested data structures *safe by default*.
+MagiDict was built to make working with nested data structures _safe by default_.
 This page covers all the built-in safety mechanisms and helper methods that protect you from `KeyError`, `TypeError`, and `NoneType` crashes — while keeping your code clean and readable.
 
 ---
@@ -94,7 +94,7 @@ Same power, shorter name.
 
 ## Using `none()` for True None Recovery
 
-When MagiDict encounters a missing key or a `None` value, it returns an *empty MagiDict* for safe chaining.
+When MagiDict encounters a missing key or a `None` value, it returns an _empty MagiDict_ for safe chaining.
 If you need to convert that back to a real Python `None`, use the `none()` helper function.
 
 ```python
@@ -109,8 +109,8 @@ print(none(md.age))        # 25
 
 This is especially useful when distinguishing between:
 
-* An actually missing value (`None`)
-* A legitimate but empty structure (`{}`)
+- An actually missing value (`None`)
+- A legitimate but empty structure (`{}`)
 
 ---
 
@@ -132,6 +132,16 @@ print(md['users', 2, 'name'])  # MagiDict({})
 This is great for programmatic key navigation, especially with dynamic structures like API responses or user data.
 
 ---
+
+## Strict Access with `strict_get()`
+
+For cases where you want to enforce the presence of a tuple key and raise an error if it’s missing, use `strict_get()` or its shorthand `sg()`.
+
+```python
+md = MagiDict({('user', 'name'): 'Alice'})
+print(md.strict_get('user', 'name'))  # 'Alice'
+print(md.sg('user', 'age'))            # Raises KeyError
+```
 
 ## Protected Empty MagiDicts
 
@@ -201,6 +211,6 @@ Even if entire sections of your data are missing or `None`, your code will never
 
 ## Next Steps
 
-* Learn about **[Recursive Conversion](Recursive-Conversion)** to see how MagiDict handles nested structures automatically
-* Explore **[Working with Collections](Working-with-Collections)** for lists, tuples, and sequences
-* Check out **[Converting Back to Dict](Converting-Back-to-Dict)** to switch back to standard Python dicts?
+- Learn about **[Recursive Conversion](Recursive-Conversion)** to see how MagiDict handles nested structures automatically
+- Explore **[Working with Collections](Working-with-Collections)** for lists, tuples, and sequences
+- Check out **[Converting Back to Dict](Converting-Back-to-Dict)** to switch back to standard Python dicts?

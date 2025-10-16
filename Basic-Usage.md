@@ -123,15 +123,32 @@ Use `mg()` as a shorthand:
 md.mg('1-key')  # Same as md.mget('1-key')
 ```
 
-## Strict Key Retrieval with strict_get()
+## Strict Key Retrieval with `strict_get()`
 
-The strict_get() method provides strict access that behaves like standard dictionary bracket access. It raises KeyError for missing keys and returns None for keys with None values:
+The `strict_get()` method provides strict access that behaves like standard dictionary bracket access. It raises `KeyError` for missing keys and returns `None` for keys with `None` values:
 
 ```python
 md = MagiDict({'user': {'name': 'Alice', 'age': None}, ('tuple', 'key'): 'value'})
 
 print(md.strict_get('user'))     # MagiDict({'name': 'Alice', 'age': None})
 print(md.strict_get('missing'))  # KeyError: 'missing'
+```
+
+This is especially useful when you need to access tuple keys strictly, since tuple access via brackets returns an empty MagiDict if the tuple doesn't exist:
+
+```python
+md = MagiDict({('tuple', 'key'): 'value'})
+
+print(md[('tuple', 'missing')])      # MagiDict({}) - forgiving
+print(md.strict_get(('tuple', 'missing')))  # KeyError - strict
+print(md.strict_get(('tuple', 'key')))      # 'value'
+```
+
+Use `sg()` or `sget()` as convenient shorthand:
+
+```python
+md.sg('user')  # Same as md.strict_get('user')
+md.sget('missing')  # Same as md.strict_get('missing')
 ```
 
 ---
@@ -207,6 +224,6 @@ empty['theme'] = 'dark'  # ❌ TypeError
 
 ## Next Steps
 
-* Explore **[Attribute Access](Attribute-Access)** for detailed rules
-* Learn about **[Safe Access Methods](Safe-Access-Methods)** for better error handling
-* See how MagiDict works with **[Collections](Working-with-Collections)** and lists
+- Explore **[Attribute Access](Attribute-Access)** for detailed rules
+- Learn about **[Safe Access Methods](Safe-Access-Methods)** for better error handling
+- See how MagiDict works with **[Collections](Working-with-Collections)** and lists

@@ -1,6 +1,5 @@
 # Complete reference for all MagiDict methods and functions.
 
-
 ## MagiDict Class
 
 ### Constructor
@@ -10,6 +9,7 @@
 Creates a new MagiDict instance with automatic recursive conversion of nested dictionaries.
 
 **Parameters:**
+
 - `*args`: Same arguments accepted by the built-in `dict()`
 - `**kwargs`: Same keyword arguments accepted by the built-in `dict()`
 
@@ -32,6 +32,7 @@ md = MagiDict()
 ```
 
 **Behavior:**
+
 - Recursively converts all nested `dict` objects to `MagiDict`
 - Handles circular references using memoization
 - Preserves data types for non-dict objects
@@ -46,6 +47,7 @@ md = MagiDict()
 Standard dictionary item access with extended functionality.
 
 **Parameters:**
+
 - `keys`: Can be:
   - Single key (standard dict behavior)
   - String with dots for nested access
@@ -54,6 +56,7 @@ Standard dictionary item access with extended functionality.
 **Returns:** The value at the specified key(s)
 
 **Raises:**
+
 - `KeyError`: When key doesn't exist (single key or dot notation)
 - `IndexError`: When list index is out of bounds (dot notation)
 
@@ -83,9 +86,11 @@ md['items', 5, 'id']    # MagiDict({})
 Enables attribute-style access to dictionary keys.
 
 **Parameters:**
+
 - `name`: String key to access
 
 **Returns:**
+
 - The value if key exists and is not `None`
 - Empty `MagiDict` if key doesn't exist
 - Empty `MagiDict` if value is `None` (for safe chaining)
@@ -107,6 +112,7 @@ md.nested.value            # 42
 ```
 
 **Special Attributes:**
+
 - `_from_none`: Boolean flag indicating if MagiDict was created from `None`
 - `_from_missing`: Boolean flag indicating if MagiDict was created from missing key
 
@@ -115,10 +121,12 @@ md.nested.value            # 42
 Safe get method that returns empty MagiDict for missing keys or None values.
 
 **Parameters:**
+
 - `key`: Key to retrieve
 - `default`: (Optional) Default value to return if key doesn't exist
 
 **Returns:**
+
 - The value if key exists and is not `None`
 - Empty `MagiDict` if key missing (unless custom default provided)
 - Empty `MagiDict` if value is `None` (unless default explicitly set to `None`)
@@ -150,6 +158,39 @@ md.mg('key')           # Same as md.mget('key')
 md.mg('key', 'default') # Same as md.mget('key', 'default')
 ```
 
+#### `strict_get(*keys)`
+
+Strict get method that raises `KeyError` for missing keys and returns `None` for keys with `None` values.
+**Parameters:**
+
+- `*keys`: Sequence of keys for nested access (supports tuple keys)
+  **Returns:**
+- The value if all keys exist
+- `None` if the final key exists but its value is `None`
+- Raises `KeyError` if any key in the sequence is missing
+  **Examples:**
+
+```python
+md = MagiDict({
+    'user': {'name': 'Alice', 'age': None},
+    ('tuple', 'key'): 'value'
+})
+md.strict_get('user')            # MagiDict({'name': 'Alice', 'age': None})
+md.strict_get('user', 'name')    # 'Alice'
+md.strict_get('user', 'age')     # None
+md.strict_get('missing')         # Raises KeyError
+md.strict_get(('tuple', 'key'))  # 'value'
+md.strict_get(('tuple', 'missing')) # Raises KeyError
+```
+
+#### `sg(*keys)`
+
+Shorthand alias for `strict_get()`. Identical functionality.
+**Examples:**
+
+````python
+md.sg('user')            # Same as md.strict_get('user')
+md.sg('user', 'name')    # Same as md.strict_get('user', 'name')
 ---
 
 ### Modification Methods
@@ -172,16 +213,18 @@ md = MagiDict()
 md['name'] = 'Alice'
 md['nested'] = {'key': 'value'}  # Auto-converts to MagiDict
 md.nested.key  # 'value'
-```
+````
 
 #### `__delitem__(key)`
 
 Deletes a key from the dictionary.
 
 **Parameters:**
+
 - `key`: Key to delete
 
 **Raises:**
+
 - `KeyError`: If key doesn't exist
 - `TypeError`: If called on protected empty MagiDict
 
@@ -198,9 +241,11 @@ del md['age']
 Updates the dictionary with key-value pairs. Auto-converts nested dicts.
 
 **Parameters:**
+
 - Same as `dict.update()`
 
 **Raises:**
+
 - `TypeError`: If called on protected empty MagiDict
 
 **Examples:**
@@ -216,12 +261,14 @@ md.update(d=4, e=5)
 Gets value or sets default if key doesn't exist.
 
 **Parameters:**
+
 - `key`: Key to get/set
 - `default`: Default value (auto-converted if dict)
 
 **Returns:** Value at key, or default if key didn't exist
 
 **Raises:**
+
 - `TypeError`: If called on protected empty MagiDict
 
 **Examples:**
@@ -237,12 +284,14 @@ md.setdefault('b', 2)   # 2 (newly set)
 Removes and returns value at key.
 
 **Parameters:**
+
 - `key`: Key to pop
 - `*args`: Optional default value
 
 **Returns:** Value at key, or default if provided
 
 **Raises:**
+
 - `KeyError`: If key doesn't exist and no default
 - `TypeError`: If called on protected empty MagiDict
 
@@ -262,6 +311,7 @@ Removes and returns arbitrary (key, value) pair.
 **Returns:** Tuple of (key, value)
 
 **Raises:**
+
 - `KeyError`: If dict is empty
 - `TypeError`: If called on protected empty MagiDict
 
@@ -270,6 +320,7 @@ Removes and returns arbitrary (key, value) pair.
 Removes all items from the dictionary.
 
 **Raises:**
+
 - `TypeError`: If called on protected empty MagiDict
 
 ---
@@ -299,6 +350,7 @@ type(regular['user']['contacts'])  # <class 'dict'>
 ```
 
 **Features:**
+
 - Handles circular references
 - Preserves all data types
 - Recursively processes all nested structures
@@ -397,6 +449,7 @@ for key in md:
 Class method to create dict from sequence of keys.
 
 **Parameters:**
+
 - `seq`: Sequence of keys
 - `value`: Value for all keys (auto-converted if dict)
 
@@ -425,6 +478,7 @@ repr(md)  # "MagiDict({'a': 1})"
 Provides auto-completion support.
 
 **Returns:** List of available attributes including:
+
 - Dictionary keys (if valid identifiers)
 - Class methods
 - Instance attributes
@@ -466,11 +520,13 @@ restored.data  # 'value'
 Converts a standard dictionary to MagiDict.
 
 **Parameters:**
+
 - `d`: A standard Python `dict`
 
 **Returns:** `MagiDict` instance
 
 **Raises:**
+
 - `TypeError`: If argument is not a dict
 
 **Examples:**
@@ -488,6 +544,7 @@ md.user.name  # 'Alice'
 Deserializes JSON string directly into MagiDict.
 
 **Parameters:**
+
 - `s`: JSON string
 - `**kwargs`: Additional arguments for `json.loads()`
 
@@ -508,6 +565,7 @@ md.user.name  # 'Alice'
 Deserializes JSON file into MagiDict.
 
 **Parameters:**
+
 - `fp`: File-like object containing JSON
 - `**kwargs`: Additional arguments for `json.load()`
 
@@ -528,9 +586,11 @@ with open('data.json', 'r') as f:
 Converts empty MagiDict (from None/missing) back to None.
 
 **Parameters:**
+
 - `obj`: Any object to check
 
 **Returns:**
+
 - `None` if obj is empty MagiDict created from None or missing key
 - The original `obj` otherwise
 
@@ -559,6 +619,7 @@ if value is None:
 Empty MagiDict instances created from `None` values or missing keys are protected from modification:
 
 **Protected Operations:**
+
 - `__setitem__`
 - `__delitem__`
 - `update()`
@@ -588,25 +649,25 @@ dict.__setitem__(md.user, 'key', 'value')  # Works but defeats purpose
 
 ## Method Summary Table
 
-| Method | Protected? | Auto-converts? | Description |
-|--------|-----------|----------------|-------------|
-| `__init__()` | No | Yes | Constructor |
-| `__getitem__()` | No | No | Bracket access |
-| `__getattr__()` | No | No | Dot access (safe) |
-| `__setitem__()` | Yes | Yes | Set value |
-| `__delitem__()` | Yes | No | Delete key |
-| `mget()`/`mg()` | No | No | Safe get |
-| `update()` | Yes | Yes | Update dict |
-| `setdefault()` | Yes | Yes | Get or set default |
-| `pop()` | Yes | No | Remove and return |
-| `popitem()` | Yes | No | Remove arbitrary item |
-| `clear()` | Yes | No | Remove all |
-| `copy()` | No | No | Shallow copy |
-| `disenchant()` | No | No | Convert to dict |
-| `get()` | No | No | Standard dict get |
-| `keys()` | No | No | Get keys |
-| `values()` | No | No | Get values |
-| `items()` | No | No | Get items |
+| Method          | Protected? | Auto-converts? | Description           |
+| --------------- | ---------- | -------------- | --------------------- |
+| `__init__()`    | No         | Yes            | Constructor           |
+| `__getitem__()` | No         | No             | Bracket access        |
+| `__getattr__()` | No         | No             | Dot access (safe)     |
+| `__setitem__()` | Yes        | Yes            | Set value             |
+| `__delitem__()` | Yes        | No             | Delete key            |
+| `mget()`/`mg()` | No         | No             | Safe get              |
+| `update()`      | Yes        | Yes            | Update dict           |
+| `setdefault()`  | Yes        | Yes            | Get or set default    |
+| `pop()`         | Yes        | No             | Remove and return     |
+| `popitem()`     | Yes        | No             | Remove arbitrary item |
+| `clear()`       | Yes        | No             | Remove all            |
+| `copy()`        | No         | No             | Shallow copy          |
+| `disenchant()`  | No         | No             | Convert to dict       |
+| `get()`         | No         | No             | Standard dict get     |
+| `keys()`        | No         | No             | Get keys              |
+| `values()`      | No         | No             | Get values            |
+| `items()`       | No         | No             | Get items             |
 
 ---
 

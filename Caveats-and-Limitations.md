@@ -11,6 +11,7 @@ Keys that match standard `dict` method names cannot be accessed via dot notation
 ### Affected Keys
 
 Common conflicting keys include:
+
 - `keys`, `values`, `items`
 - `get`, `pop`, `popitem`
 - `update`, `clear`, `copy`
@@ -34,6 +35,7 @@ md.get    # <built-in method get of MagiDict object>
 ### Solutions
 
 **Use bracket notation:**
+
 ```python
 md['keys']   # 'my_value' ✓
 md['items']  # 'another_value' ✓
@@ -41,12 +43,14 @@ md['get']    # 'yet_another' ✓
 ```
 
 **Use `mget()` method:**
+
 ```python
 md.mget('keys')   # 'my_value' ✓
 md.mget('items')  # 'another_value' ✓
 ```
 
 **Use tuple access:**
+
 ```python
 md['keys',]  # 'my_value' ✓
 ```
@@ -101,6 +105,7 @@ md.class        # SyntaxError
 ### Solutions
 
 **Use bracket notation:**
+
 ```python
 md['1-key']        # 'value1' ✓
 md['my key']       # 'value2' ✓
@@ -110,12 +115,14 @@ md['class']        # 'value5' ✓
 ```
 
 **Use `mget()`:**
+
 ```python
 md.mget('1-key')      # 'value1' ✓
 md.mget('my key')     # 'value2' ✓
 ```
 
 **Use dot notation in brackets:**
+
 ```python
 md['users.0.user@email']  # Works for nested access
 ```
@@ -221,6 +228,7 @@ md.settings['theme'] = {'color': 'blue'}  # TypeError - settings missing!
 ### Solutions
 
 **Initialize the structure first:**
+
 ```python
 md = MagiDict({'user': None})
 
@@ -233,6 +241,7 @@ md['user'] = {'name': 'Alice', 'age': 30}  # ✓
 ```
 
 **Check before setting:**
+
 ```python
 if 'user' not in md or md['user'] is None:
     md['user'] = {}
@@ -338,6 +347,7 @@ if none(md.value) is None:
 ### Best Practice
 
 **For checking None:**
+
 ```python
 # Use bracket access
 if md['key'] is None:
@@ -350,9 +360,27 @@ if none(md.key) is None:
 ```
 
 **For safe chaining:**
+
 ```python
 # Use dot notation
 value = md.user.settings.theme.color or 'default'
+```
+
+## 7. Tuple Keys and strict_get()
+
+### The Problem
+
+Tuple keys cannot be accessed via dot notation, only bracket notation. For missing tuple keys, bracket access returns an empty MagiDict instead of raising KeyError. This is an inevitable trade-off for the list and tuple safe navigation feature. To enforce strict access that raises KeyError for missing keys, use the `strict_get()` method.
+
+### Example
+
+```python
+md = MagiDict({('user', 'name'): 'Alice'})
+print(md[('user', 'name')])        # 'Alice' ✓
+print(md['user', 'name'])           # 'Alice' ✓
+print(md['user', 'age'])            # MagiDict({}) - safe navigation, no error
+print(md.strict_get('user', 'name'))  # 'Alice' ✓
+print(md.sg('user', 'age'))            # Raises KeyError ✗
 ```
 
 ---
