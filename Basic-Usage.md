@@ -123,6 +123,17 @@ Use `mg()` as a shorthand:
 md.mg('1-key')  # Same as md.mget('1-key')
 ```
 
+## Strict Key Retrieval with strict_get()
+
+The strict_get() method provides strict access that behaves like standard dictionary bracket access. It raises KeyError for missing keys and returns None for keys with None values:
+
+```python
+md = MagiDict({'user': {'name': 'Alice', 'age': None}, ('tuple', 'key'): 'value'})
+
+print(md.strict_get('user'))     # MagiDict({'name': 'Alice', 'age': None})
+print(md.strict_get('missing'))  # KeyError: 'missing'
+```
+
 ---
 
 ## Converting Back to Dict
