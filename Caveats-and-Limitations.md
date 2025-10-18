@@ -501,9 +501,4 @@ Before using MagiDict, ensure:
 - [ ] Performance is acceptable for your use case
 - [ ] You know how to handle JSON serialization
 - [ ] You're prepared to handle protected empty MagiDicts
-
-## Next Steps
-
-- Review [Best Practices](Best-Practices) for optimal usage
-- Check [Troubleshooting](Troubleshooting) for common issues
-- See [Performance Guide](Performance-Guide) for optimization tips
+- [ ] You understand tuple key access safety and strict_get() usage

@@ -167,11 +167,3 @@ This ensures you never accidentally overwrite internal methods or attributes.
 | Invalid key               | `md['1-key']` or `md.mget('1-key')` | `'value'`      |
 | Conflict with dict method | `md['items']` or `md.mget('items')` | `'value'`      |
 | Setting attributes        | ❌ Not allowed                       | Use brackets   |
-
----
-
-## Next Steps
-
-* Explore **[Advanced Access Patterns](Advanced-Access-Patterns)** to learn about tuples, dots, and list indices
-* Learn **[Safe Access Methods](Safe-Access-Methods)** for advanced control
-* Understand **[Recursive Conversion](Recursive-Conversion)** to see how MagiDict keeps everything consistent

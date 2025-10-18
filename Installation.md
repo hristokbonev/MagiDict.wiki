@@ -102,9 +102,3 @@ pytest
 ```bash
 pip uninstall magidict
 ```
-
-## Next Steps
-
-- [Quick Start Guide](Quick-Start-Guide)
-- [API Reference](API-Reference)
-- [Caveats and Limitations](Caveats-and-Limitations)

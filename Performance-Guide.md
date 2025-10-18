@@ -214,11 +214,3 @@ Keep MagiDict’s internal operations lightweight for production.
 * For most applications (APIs, configs, JSON parsing), it’s fast enough by default.
 * In data-heavy or performance-critical loops, temporarily switch back to plain dicts with `disenchant()`.
 * Use `pickle` for fast serialization, and `json` only after conversion.
-
----
-
-## Next Steps
-
-* Learn about **[Circular References](Circular-References)** to see how MagiDict prevents recursion errors
-* See **[Converting Back to Dict](Converting-Back-to-Dict)** for efficient disenchantment
-* Review **[Best Practices](Best-Practices)** to balance readability and performance

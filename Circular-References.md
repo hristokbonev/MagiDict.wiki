@@ -218,11 +218,3 @@ print(graph.node.parent.node.name)  # 'root'
 | **Serialization**       | Fully supports pickle and deepcopy        |
 | **Disenchant**          | Converts safely back to dicts             |
 | **JSON caution**        | JSON does not support circular references |
-
----
-
-## Next Steps
-
-* Learn how to **[Convert Back to Dict](Converting-Back-to-Dict)** safely with `disenchant()`
-* Explore **[Serialization](Serialization)** for saving and restoring MagiDicts
-* Check out the **[Performance Guide](Performance-Guide)** for optimization tips when working with large or recursive structures

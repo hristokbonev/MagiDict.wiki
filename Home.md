@@ -47,13 +47,8 @@ print(md.user.settings.theme.dark_mode)  # MagiDict({})
 ### Guides
 - **[Best Practices](Best-Practices)**
 - **[Performance Guide](Performance-Guide)**
-- **[Migration Guide](Migration-Guide)**
 - **[Troubleshooting](Troubleshooting)**
 
-### Use Cases
-- **[Configuration Management](Use-Case-Configuration-Management)**
-- **[API Response Handling](Use-Case-API-Response-Handling)**
-- **[Data Exploration](Use-Case-Data-Exploration)**
 
 ## Why MagiDict?
 

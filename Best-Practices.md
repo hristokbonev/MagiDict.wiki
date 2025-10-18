@@ -233,11 +233,3 @@ If you need to process large datasets repeatedly:
 | Use `mget()`                             | Handle invalid or dynamic keys              |
 | Use `strict_get()`                       | Enforce mandatory keys with errors          |
 | Combine with JSON tools                  | Load and save easily                        |
-
----
-
-## Next Steps
-
-- Deepen your understanding with **[Performance Guide](Performance-Guide)**
-- Learn about **[Safe Access Methods](Safe-Access-Methods)** for advanced error handling
-- Explore **[Serialization](Serialization)** for storing and restoring data safely

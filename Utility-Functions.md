@@ -215,11 +215,3 @@ This “enchant → manipulate → disenchant” flow lets you easily move betwe
 | **`magi_loads(s)`** | Load JSON string → MagiDict   |
 | **`magi_load(fp)`** | Load JSON file → MagiDict     |
 | **`none(obj)`**     | Convert empty MagiDict → None |
-
----
-
-## Next Steps
-
-* Read **[Converting Back to Dict](Converting-Back-to-Dict)** for details on `disenchant()`
-* Learn about **[Safe Access Methods](Safe-Access-Methods)** and the `none()` function
-* Explore **[Serialization](Serialization)** for saving and restoring MagiDicts

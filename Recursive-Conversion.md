@@ -203,11 +203,3 @@ print(type(plain))  # <class 'dict'>
 ```
 
 Recursive conversion keeps the experience consistent and safe — no matter how complex your data gets.
-
----
-
-## Next Steps
-
-* Explore **[Working with Collections](Working-with-Collections)** to learn how MagiDict handles sequences
-* Learn how to **[Convert Back to Dict](Converting-Back-to-Dict)** with `disenchant()`
-* Dive into **[Circular References](Circular-References)** for more on complex data handling

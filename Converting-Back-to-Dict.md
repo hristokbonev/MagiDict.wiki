@@ -204,11 +204,3 @@ You can freely move between both worlds whenever needed — safe and reversible.
 | **Circular Safety**     | Prevents recursion errors            |
 | **[Serialization](https://chatgpt.com/c/Serialization) Ready** | Perfect for JSON, APIs, files        |
 | **Reversible**          | Works seamlessly with `enchant()`    |
-
----
-
-## Next Steps
-
-* Learn how **[Serialization](Serialization)** builds on `disenchant()`
-* Explore **[Circular References](Circular-References)** to understand safe reference handling
-* Review **[Safe Access Methods](Safe-Access-Methods)** to keep your code error-free
