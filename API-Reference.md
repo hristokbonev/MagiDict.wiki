@@ -323,6 +323,87 @@ Removes all items from the dictionary.
 
 - `TypeError`: If called on protected empty MagiDict
 
+#### `search_key(key)`
+
+Searches for a key in the MagiDict and all nested MagiDicts.
+
+**Parameters:**
+
+- `key`: Key to search for
+
+**Returns:** Key's value if found, else `None`
+
+**Examples:**
+
+```python
+md = MagiDict({
+    'level1': {
+        'level2': {
+            'target': 'found me!'
+        }
+    }
+})
+
+md.search_key('target')  # 'found me!'
+md.search_key('missing') # None
+```
+
+#### `search_keys(key)`
+
+Searches for all occurrences of a key in the MagiDict and nested MagiDicts.
+
+**Parameters:**
+
+- `key`: Key to search for
+
+**Returns:** List of all found values
+
+**Examples:**
+
+```python
+md = MagiDict({
+    'a': {'target': 1},
+    'b': {'target': 2},
+    'c': {'other': 3}
+})
+
+md.search_keys('target')  # [1, 2]
+md.search_keys('other')   # [3]
+md.search_keys('missing') # []
+```
+
+#### `filter(function, drop_empty=False)`
+
+Filters items based on a function. Optionally drops empty MagiDicts. If function is None, filters out None values.
+
+**Parameters:**
+
+- `function`: Function to determine if item is kept. If None, filters out None values. It can accept either one argument (value) or two arguments (key, value).
+- `drop_empty`: If True, removes items that are empty MagiDicts
+
+**Returns:** New filtered `MagiDict` instance
+
+**Examples:**
+
+```python
+md = MagiDict({
+    'a': 1,
+    'b': None,
+    'c': MagiDict({}),
+    'd': 4
+})
+# Filter out None values
+filtered = md.filter(None) # MagiDict({'a': 1, 'c': MagiDict({}), 'd': 4})
+
+# Filter out None values and empty MagiDicts
+filtered_drop = md.filter(None, drop_empty=True) # MagiDict({'a': 1, 'd': 4})
+
+# Custom filter function
+def is_even(key, value):
+    return value is not None and value % 2 == 0
+filtered_custom = md.filter(is_even) # MagiDict({'d': 4})
+```
+
 ---
 
 ### Conversion Methods

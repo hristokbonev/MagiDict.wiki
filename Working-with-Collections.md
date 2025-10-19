@@ -7,7 +7,7 @@ When your data includes arrays of dicts (like JSON responses or configuration li
 
 ## Automatic Conversion Inside Collections
 
-When you wrap a structure in a `MagiDict`, all dictionaries inside **lists**, **tuples**, or other collections** are automatically converted** to MagiDicts too.
+When you wrap a structure in a `MagiDict`, all dictionaries inside **lists**, **tuples**, or other collections are automatically converted to MagiDicts too.
 
 ```python
 from magidict import MagiDict
@@ -199,3 +199,53 @@ Output:
 Alice - Engineer
 Keanu - Actor
 ```
+---
+
+## Searching for keys recursively
+
+MagiDict provides two helper methods to search nested structures for keys across dictionaries and collections:
+
+- `search_key(key: Any) -> Union[Any, None]` — Returns the first value found for `key` by searching the MagiDict and all nested mappings and sequences recursively. If the key is not found, returns `None`.
+- `search_keys(key: Any) -> List[Any]` — Returns a list of all values found for `key` in the MagiDict and its nested mappings and sequences.
+
+These methods are useful when you need to locate data in deeply nested API responses, logs, or configuration blobs without writing custom traversal code.
+
+```python
+from magidict import MagiDict
+
+data = {
+    'users': [
+        {'id': 1, 'profile': {'name': 'Alice'}},
+        {'id': 2, 'profile': {'name': 'Keanu'}},
+    ],
+    'metadata': {'owner': 'Alice', 'created_by': {'id': 1}}
+}
+
+md = MagiDict(data)
+
+# Find the first occurrence of 'id'
+first_id = md.search_key('id')
+print(first_id)  # 1
+
+# Find all occurrences of 'id'
+all_ids = md.search_keys('id')
+print(all_ids)  # [1, 2, 1]
+
+# If a key doesn't exist, search_key returns None and search_keys returns an empty list
+print(md.search_key('missing'))   # None
+print(md.search_keys('missing'))  # []
+```
+
+Notes:
+
+- The search traverses nested `Mapping` objects (converted to MagiDict) and `Sequence` objects (like lists and tuples). Strings and bytes are not iterated as sequences.
+- `search_key` returns the first match and stops. `search_keys` gathers all matches.
+- Keys with a value of `None` are considered matches and included in results.
+- Duplicate matches are returned independently by `search_keys` (no de-duplication).
+
+Edge cases and performance:
+
+- These helpers use a recursive traversal. For extremely large or deeply nested graphs, consider writing a custom iterator or limiting depth to avoid deep recursion.
+- Circular references are uncommon for typical API/JSON data; if your data contains cycles and you need to be safe from infinite loops, implement a traversal that tracks visited object ids.
+
+---
