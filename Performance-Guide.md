@@ -11,10 +11,10 @@ This guide explains how MagiDict works internally, where the main performance tr
 
 MagiDict is a subclass of Python’s built-in `dict`, but it adds features such as:
 
-* Attribute-style access (`md.user.name`)
-* Safe chaining (no `KeyError`)
-* Recursive type conversion
-* Smart handling of `None`, missing keys, and circular references
+- Attribute-style access (`md.user.name`)
+- Safe chaining (no `KeyError`)
+- Recursive type conversion
+- Smart handling of `None`, missing keys, and circular references
 
 Each of these features adds a small layer of logic on top of a normal dictionary.
 This means MagiDict is **slightly slower** than `dict` for low-level operations — but in most real-world scenarios, the difference is negligible.
@@ -25,12 +25,12 @@ This means MagiDict is **slightly slower** than `dict` for low-level operations 
 
 Here’s a rough comparison of typical access times:
 
-| Operation               | `dict`                  | `MagiDict`                   | Notes                     |
-| ----------------------- | ----------------------- | ---------------------------- | ------------------------- |
-| Key lookup (`obj['a']`) | ✅ Fastest               | ⚡ ~1.2–1.5× slower           | Negligible difference     |
-| Safe nested lookup      | ❌ Manual `.get()` chain | ✅ Constant time              | Major code simplification |
-| Missing key             | Raises `KeyError`       | Returns empty MagiDict       | Safer, small overhead     |
-| Deep copy               | Standard recursive copy | Circular-safe recursive copy | Slightly slower but safer |
+| Operation               | `dict`                   | `MagiDict`                   | Notes                     |
+| ----------------------- | ------------------------ | ---------------------------- | ------------------------- |
+| Key lookup (`obj['a']`) | ✅ Fastest               | ⚡ ~1.2–1.5× slower          | Negligible difference     |
+| Safe nested lookup      | ❌ Manual `.get()` chain | ✅ Constant time             | Major code simplification |
+| Missing key             | Raises `KeyError`        | Returns empty MagiDict       | Safer, small overhead     |
+| Deep copy               | Standard recursive copy  | Circular-safe recursive copy | Slightly slower but safer |
 
 In short: MagiDict trades a small performance cost for dramatically simpler and safer code.
 
@@ -114,10 +114,10 @@ This gives you both elegant code and strong performance.
 
 Performance varies based on:
 
-* Depth of nesting
-* Frequency of access
-* Data size
-* Python version (3.9+ recommended)
+- Depth of nesting
+- Frequency of access
+- Data size
+- Python version (3.9+ recommended)
 
 Use the built-in `timeit` module to benchmark typical operations in your environment.
 
@@ -151,9 +151,9 @@ host = data['database']['connection']['host']
 
 When serializing large MagiDicts:
 
-* Use `pickle` for fastest round-tripping.
-* Use `json` only after calling `disenchant()`.
-* Avoid serializing circular references directly into JSON.
+- Use `pickle` for fastest round-tripping.
+- Use `json` only after calling `disenchant()`.
+- Avoid serializing circular references directly into JSON.
 
 ```python
 import json, pickle
@@ -210,15 +210,7 @@ Keep MagiDict’s internal operations lightweight for production.
 
 ## Summary
 
-* MagiDict adds minimal overhead for massive gains in safety and readability.
-* For most applications (APIs, configs, JSON parsing), it’s fast enough by default.
-* In data-heavy or performance-critical loops, temporarily switch back to plain dicts with `disenchant()`.
-* Use `pickle` for fast serialization, and `json` only after conversion.
-
----
-
-## Next Steps
-
-* Learn about **[Circular References](Circular-References)** to see how MagiDict prevents recursion errors
-* See **[Converting Back to Dict](Converting-Back-to-Dict)** for efficient disenchantment
-* Review **[Best Practices](Best-Practices)** to balance readability and performance
+- MagiDict adds minimal overhead for massive gains in safety and readability.
+- For most applications (APIs, configs, JSON parsing), it’s fast enough by default.
+- In data-heavy or performance-critical loops, temporarily switch back to plain dicts with `disenchant()`.
+- Use `pickle` for fast serialization, and `json` only after conversion.

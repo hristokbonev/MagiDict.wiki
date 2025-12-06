@@ -12,8 +12,6 @@ It safely and recursively converts a MagiDict (and all nested MagiDicts) back in
 `disenchant()` walks through your entire data structure and converts every MagiDict — even nested ones — into a regular `dict`.
 It also preserves lists, tuples, sets, and circular references correctly.
 
-### Example
-
 ```python
 from magidict import MagiDict
 
@@ -29,20 +27,20 @@ print(type(regular['user'])) # <class 'dict'>
 print(regular['user']['profile']['age'])  # 30
 ```
 
-✅ Fully recursive
-✅ Circular-reference safe
+✅ Fully recursive <br>
+✅ Circular-reference safe <br>
 ✅ Standard Python dict returned
 
 ---
 
 ## Why “Disenchant”?
 
-Think of MagiDict as your *enchanted* dictionary 🪄 — full of powers like attribute access and safe chaining.
+Think of MagiDict as your _enchanted_ dictionary 🪄 — full of powers like attribute access and safe chaining.
 When you’re done casting spells and need a regular, mortal `dict` again, you simply **disenchant** it.
 
 ---
 
-## Recursive Conversion Example
+## Recursive Conversion
 
 If your data contains multiple nested levels or collections, `disenchant()` will automatically traverse all of them.
 
@@ -79,8 +77,8 @@ converted = md.disenchant()
 print(converted['self']['root'])  # 'data'
 ```
 
-✅ No recursion errors
-✅ References preserved
+✅ No recursion errors <br>
+✅ References preserved <br>
 ✅ Safe for complex object graphs
 
 ---
@@ -89,12 +87,12 @@ print(converted['self']['root'])  # 'data'
 
 `disenchant()` preserves the original container types wherever possible.
 
-| Type                | Preserved As    | Example                        |
-| ------------------- | --------------- | ------------------------------ |
-| `list`              | list            | `[{'a': 1}, {'b': 2}]`         |
-| `tuple`             | tuple           | `({'a': 1}, {'b': 2})`         |
-| `set` / `frozenset` | set / frozenset | `{('x', 1), ('y', 2)}`         |
-| `dict` / `MagiDict` | dict            | `{'key': 'value'}`             |
+| Type                | Preserved As    | Example                         |
+| ------------------- | --------------- | ------------------------------- |
+| `list`              | list            | `[{'a': 1}, {'b': 2}]`          |
+| `tuple`             | tuple           | `({'a': 1}, {'b': 2})`          |
+| `set` / `frozenset` | set / frozenset | `{('x', 1), ('y', 2)}`          |
+| `dict` / `MagiDict` | dict            | `{'key': 'value'}`              |
 | `namedtuple`        | namedtuple      | ✅ Converted with fields intact |
 
 If the original type cannot be reconstructed (rare for custom containers), MagiDict defaults to a standard list.
@@ -138,77 +136,26 @@ def save_config(config: MagiDict, path: str):
 
 ---
 
-## Example: Full Round Trip
-
-```python
-from magidict import MagiDict, magi_loads
-
-# Load JSON directly into MagiDict
-json_data = '{"user": {"name": "Alice", "age": 30}}'
-md = magi_loads(json_data)
-
-# Modify safely
-md.user.age = 31  # ❌ Not allowed via dot (use brackets)
-md['user']['age'] = 31  # ✅
-
-# Convert back to dict for export
-plain = md.disenchant()
-
-print(type(plain))  # <class 'dict'>
-print(plain['user']['age'])  # 31
-```
-
-You can seamlessly move between JSON → MagiDict → JSON with full structure preservation.
-
----
-
 ## Limitations
 
-1. **Non-Serializable Objects**
+1. **Non-Serializable Objects**: <br>
    Some custom objects may not be JSON serializable even after disenchantment — you may need to handle them manually.
 
-2. **Circular References in JSON**
-   Although MagiDict can *represent* circular references safely, JSON itself cannot.
+2. **Circular References in JSON**: <br>
+   Although MagiDict can _represent_ circular references safely, JSON itself cannot.
    Use `pickle` for serialization if you have circular data.
 
-3. **Mutable Identity**
+3. **Mutable Identity**: <br>
    While `disenchant()` preserves structure, the returned dict is a copy — changes to it won’t affect the original MagiDict.
-
----
-
-## Tip: Enchant and Disenchant Workflow
-
-```python
-from magidict import enchant
-
-# Convert plain dicts to MagiDicts
-md = enchant({'user': {'name': 'Alice'}})
-
-# Work safely
-print(md.user.name)
-
-# Convert back to plain dict
-plain = md.disenchant()
-```
-
-You can freely move between both worlds whenever needed — safe and reversible.
 
 ---
 
 ## Summary
 
-| Feature                 | Description                          |
-| ----------------------- | ------------------------------------ |
-| **`disenchant()`**      | Converts MagiDict → dict recursively |
-| **Type Preservation**   | Keeps lists, tuples, sets intact     |
-| **Circular Safety**     | Prevents recursion errors            |
+| Feature                                                        | Description                          |
+| -------------------------------------------------------------- | ------------------------------------ |
+| **`disenchant()`**                                             | Converts MagiDict → dict recursively |
+| **Type Preservation**                                          | Keeps lists, tuples, sets intact     |
+| **Circular Safety**                                            | Prevents recursion errors            |
 | **[Serialization](https://chatgpt.com/c/Serialization) Ready** | Perfect for JSON, APIs, files        |
-| **Reversible**          | Works seamlessly with `enchant()`    |
-
----
-
-## Next Steps
-
-* Learn how **[Serialization](Serialization)** builds on `disenchant()`
-* Explore **[Circular References](Circular-References)** to understand safe reference handling
-* Review **[Safe Access Methods](Safe-Access-Methods)** to keep your code error-free
+| **Reversible**                                                 | Works seamlessly with `enchant()`    |

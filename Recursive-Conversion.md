@@ -1,7 +1,7 @@
 # Recursive Conversion
 
 One of MagiDict’s most powerful features is its **recursive conversion** system.
-It ensures that *every nested dictionary* — no matter how deep — automatically becomes a MagiDict, allowing you to use safe and consistent attribute access throughout your data.
+It ensures that _every nested dictionary_ — no matter how deep — automatically becomes a MagiDict, allowing you to use safe and consistent attribute access throughout your data.
 
 ---
 
@@ -29,8 +29,8 @@ md = MagiDict(data)
 print(md.company.departments.engineering.employees)  # 50
 ```
 
-✅ No manual conversions
-✅ Works for any nesting depth
+✅ No manual conversions <br>
+✅ Works for any nesting depth <br>
 ✅ Fully automatic
 
 ---
@@ -39,9 +39,9 @@ print(md.company.departments.engineering.employees)  # 50
 
 When you create or update a MagiDict:
 
-* All nested `dict` objects are automatically wrapped in `MagiDict`.
-* Lists, tuples, and other containers are scanned recursively, converting any dictionaries they contain.
-* Circular references are tracked internally and safely preserved.
+- All nested `dict` objects are automatically wrapped in `MagiDict`.
+- Lists, tuples, and other containers are scanned recursively, converting any dictionaries they contain.
+- Circular references are tracked internally and safely preserved.
 
 This behavior is handled internally through MagiDict’s `_hook()` and `_hook_with_memo()` methods.
 
@@ -129,7 +129,7 @@ Even with recursive or self-referential data, MagiDict behaves predictably.
 
 ## Integration with `disenchant()`
 
-Recursive conversion works *in both directions*.
+Recursive conversion works _in both directions_.
 Just as nested dicts are turned into MagiDicts, you can convert everything back into standard Python objects using `disenchant()`:
 
 ```python
@@ -157,7 +157,7 @@ if need_speed:
 
 ### 2. Immutable Sequences
 
-Immutable collections (like tuples or namedtuples) are recreated with converted members, not modified in place.
+Immutable collections (like tuples or namedtuples) are recreated with converted members since they cannot be modified in place.
 
 ### 3. Non-Dict Containers
 
@@ -165,7 +165,7 @@ Non-collection objects (ints, strings, floats, etc.) are left untouched.
 
 ---
 
-## Recap
+## Summary
 
 | Operation               | Description                                   |
 | ----------------------- | --------------------------------------------- |
@@ -176,38 +176,3 @@ Non-collection objects (ints, strings, floats, etc.) are left untouched.
 | **Disenchanting**       | Converts everything back to plain dicts       |
 
 ---
-
-## Example: Real-World Usage
-
-```python
-from magidict import MagiDict
-
-config = MagiDict({
-    'app': {
-        'settings': {
-            'theme': {
-                'color': 'blue',
-                'modes': [{'name': 'dark'}, {'name': 'light'}]
-            }
-        }
-    }
-})
-
-# Safe and clean access
-print(config.app.settings.theme.color)        # 'blue'
-print(config.app.settings.theme.modes[1].name)  # 'light'
-
-# Convert back to dict
-plain = config.disenchant()
-print(type(plain))  # <class 'dict'>
-```
-
-Recursive conversion keeps the experience consistent and safe — no matter how complex your data gets.
-
----
-
-## Next Steps
-
-* Explore **[Working with Collections](Working-with-Collections)** to learn how MagiDict handles sequences
-* Learn how to **[Convert Back to Dict](Converting-Back-to-Dict)** with `disenchant()`
-* Dive into **[Circular References](Circular-References)** for more on complex data handling

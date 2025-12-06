@@ -105,16 +105,6 @@ This also works when keys are determined dynamically at runtime.
 
 ---
 
-## 6. Use `strict_get()` for Mandatory Tuple Keys
-
-When you need to ensure a key exists and want to raise an error if it doesn’t, use `strict_get()` or its shorthand `sg()`.
-
-```python
-md = MagiDict({('user', 'name'): 'Alice'}
-print(md.strict_get('user', 'name'))  # 'Alice'
-print(md.sg('user', 'age'))            # Raises KeyError
-```
-
 ## 7. Convert Back to Dicts for Performance
 
 If you’re working in a performance-critical context, convert your MagiDict to a plain dict using `disenchant()`.
@@ -165,7 +155,7 @@ md['self'] = md  # circular reference
 print(md.self.root)  # 'data'
 ```
 
-✅ Works safely with `pickle`, `deepcopy`, and `disenchant()`
+✅ Works safely with `pickle`, `deepcopy`, and `disenchant()` <br>
 ⚠️ Will not serialize to JSON (`ValueError`)
 
 ---
@@ -221,7 +211,7 @@ If you need to process large datasets repeatedly:
 
 ---
 
-## 🧾 Summary
+## Summary
 
 | Best Practice                            | Description                                 |
 | ---------------------------------------- | ------------------------------------------- |
@@ -231,13 +221,4 @@ If you need to process large datasets repeatedly:
 | Attribute for reads, brackets for writes | Prevents confusion                          |
 | Use `none()`                             | Distinguish between missing and real None   |
 | Use `mget()`                             | Handle invalid or dynamic keys              |
-| Use `strict_get()`                       | Enforce mandatory keys with errors          |
 | Combine with JSON tools                  | Load and save easily                        |
-
----
-
-## Next Steps
-
-- Deepen your understanding with **[Performance Guide](Performance-Guide)**
-- Learn about **[Safe Access Methods](Safe-Access-Methods)** for advanced error handling
-- Explore **[Serialization](Serialization)** for storing and restoring data safely

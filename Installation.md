@@ -62,39 +62,28 @@ print(md.test)  # Should print: success
 ## Common Issues
 
 **Permission Error:**
+
 ```bash
 pip install --user magidict
 ```
 
 **SSL Certificate Error:**
+
 ```bash
 pip install --trusted-host pypi.org --trusted-host files.pythonhosted.org magidict
 ```
 
 **Outdated pip:**
+
 ```bash
 pip install --upgrade pip
 pip install magidict
 ```
 
 **Module Not Found:**
+
 ```bash
 python3 -m pip install magidict
-```
-
-## IDE Setup
-
-- **VS Code**: Install Python extension, works automatically
-- **PyCharm**: Configure project interpreter
-- **Jupyter**: `!pip install magidict` or install in notebook environment
-
-## Development Install
-
-```bash
-git clone https://github.com/hristokbonev/MagiDict.git
-cd MagiDict
-pip install -e ".[dev]"
-pytest
 ```
 
 ## Uninstall
@@ -102,9 +91,3 @@ pytest
 ```bash
 pip uninstall magidict
 ```
-
-## Next Steps
-
-- [Quick Start Guide](Quick-Start-Guide)
-- [API Reference](API-Reference)
-- [Caveats and Limitations](Caveats-and-Limitations)

@@ -129,8 +129,8 @@ Converts an empty MagiDict (created as a placeholder for a missing or `None` val
 
 This is particularly useful when chaining through safe MagiDicts and you need to distinguish between:
 
-* an *actually missing* value (`None`), and
-* an *existing* nested structure (empty dict or MagiDict).
+- an _actually missing_ value (`None`), and
+- an _existing_ nested structure (empty dict or MagiDict).
 
 ### Example
 
@@ -155,37 +155,6 @@ print(none(md.settings))      # {'theme': 'dark'}
 
 ---
 
-## 🧠 Common Workflow Example
-
-Here’s how these utilities often work together:
-
-```python
-from magidict import enchant, none, magi_loads
-
-# Load JSON into MagiDict
-json_data = '{"user": {"name": "Alice", "details": null}}'
-md = magi_loads(json_data)
-
-# Safely access nested data
-print(md.user.name)          # 'Alice'
-print(md.user.details.info)  # MagiDict({})
-
-# Convert safely to None
-print(none(md.user.details.info))  # None
-
-# Convert back to dict
-plain = md.disenchant()
-print(type(plain))  # <class 'dict'>
-
-# Re-enchant for safe access again
-md2 = enchant(plain)
-print(md2.user.name)  # 'Alice'
-```
-
-This “enchant → manipulate → disenchant” flow lets you easily move between safe attribute-based access and standard Python dictionaries.
-
----
-
 ## Error Handling & Edge Cases
 
 | Scenario                              | Behavior                       |
@@ -194,15 +163,6 @@ This “enchant → manipulate → disenchant” flow lets you easily move betwe
 | Using `magi_load()` with invalid JSON | Raises `JSONDecodeError`       |
 | Calling `none()` on a non-MagiDict    | Returns the object unchanged   |
 | Circular references                   | Handled safely via memoization |
-
----
-
-## Tips & Best Practices
-
-✅ Use `magi_loads()` and `magi_load()` when working with JSON APIs or files
-✅ Use `none()` whenever you expect missing or optional fields
-✅ Use `enchant()` to wrap standard dicts for safe exploration
-✅ Use `disenchant()` before serialization or exporting data
 
 ---
 
@@ -215,11 +175,3 @@ This “enchant → manipulate → disenchant” flow lets you easily move betwe
 | **`magi_loads(s)`** | Load JSON string → MagiDict   |
 | **`magi_load(fp)`** | Load JSON file → MagiDict     |
 | **`none(obj)`**     | Convert empty MagiDict → None |
-
----
-
-## Next Steps
-
-* Read **[Converting Back to Dict](Converting-Back-to-Dict)** for details on `disenchant()`
-* Learn about **[Safe Access Methods](Safe-Access-Methods)** and the `none()` function
-* Explore **[Serialization](Serialization)** for saving and restoring MagiDicts

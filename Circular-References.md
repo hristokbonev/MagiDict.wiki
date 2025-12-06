@@ -5,21 +5,6 @@ Whether you’re dealing with complex nested configurations or recursive relatio
 
 ---
 
-## What Is a Circular Reference?
-
-A **circular reference** occurs when an object directly or indirectly refers to itself.
-
-For example, a dictionary that contains itself as a value:
-
-```python
-data = {}
-data['self'] = data  # circular reference
-```
-
-This kind of structure can easily cause recursion errors or infinite loops in standard Python code — especially during deep copying, serialization, or conversion to JSON.
-
----
-
 ## MagiDict Handles It Automatically
 
 MagiDict detects and manages circular references automatically using **memoization**.
@@ -35,8 +20,8 @@ print(md.self.name)       # 'root'
 print(md.self.self.name)  # 'root'
 ```
 
-✅ No recursion errors
-✅ Infinite access loops avoided
+✅ No recursion errors <br>
+✅ Infinite access loops avoided <br>
 ✅ Safe attribute and bracket access
 
 ---
@@ -62,11 +47,11 @@ Even though the reference loops indefinitely, MagiDict’s internal safety mecha
 
 Circular references are fully supported during:
 
-* **Pickle serialization**
-* **Deep copy**
-* **Disenchantment (conversion back to dict)**
+- **Pickle serialization**
+- **Deep copy**
+- **Disenchantment (conversion back to dict)**
 
-### Example: Pickle
+### Pickle
 
 ```python
 import pickle
@@ -82,7 +67,7 @@ print(restored.name)      # 'Alice'
 print(restored.self.name) # 'Alice'
 ```
 
-### Example: Disenchant
+### Disenchant
 
 ```python
 md = MagiDict({'root': 'data'})
@@ -96,32 +81,7 @@ The circular relationship is preserved after conversion — safely and predictab
 
 ---
 
-## How It Works Internally
-
-When recursively processing data (for example during `__init__`, `deepcopy`, or `disenchant()`),
-MagiDict uses a **memoization dictionary** to track objects it has already seen.
-
-If an object reappears (detected via its `id()`), MagiDict reuses the existing reference instead of descending deeper — preventing infinite recursion.
-
-```python
-# Simplified concept
-memo = {}
-def recursive_hook(item):
-    if id(item) in memo:
-        return memo[id(item)]
-    # otherwise process normally
-```
-
-This mechanism applies to:
-
-* Initialization (`MagiDict({...})`)
-* Recursive conversion (`_hook_with_memo`)
-* Deep copying (`__deepcopy__`)
-* Disenchantment (`disenchant()`)
-
----
-
-## Complex Example: Mutual References
+## Mutual References
 
 MagiDict also supports **mutually-referential objects**, where two or more dictionaries reference each other.
 
@@ -138,13 +98,13 @@ print(md.friend.friend.name)      # 'A'
 print(md.friend.friend.friend.name)  # 'B'
 ```
 
-✅ Works perfectly
-✅ No stack overflow
+✅ Works perfectly <br>
+✅ No stack overflow <br>
 ✅ Preserves identity relationships
 
 ---
 
-## Deep Copy Example
+## Deep Copy
 
 Even deep copies of circular MagiDicts remain stable and self-consistent.
 
@@ -187,27 +147,6 @@ The circular relationship is retained after copying — but it remains independe
 
 ---
 
-## Real-World Use Case
-
-Circular references often appear in:
-
-* **Graph-like structures** (nodes referencing each other)
-* **Parent-child relationships**
-* **Configuration objects** that need back-references
-
-MagiDict handles these scenarios safely without requiring special handling.
-
-```python
-graph = MagiDict({
-    'node': {'id': 1, 'name': 'root'}
-})
-graph.node['parent'] = graph  # circular parent reference
-
-print(graph.node.parent.node.name)  # 'root'
-```
-
----
-
 ## Summary
 
 | Feature                 | Description                               |
@@ -218,11 +157,3 @@ print(graph.node.parent.node.name)  # 'root'
 | **Serialization**       | Fully supports pickle and deepcopy        |
 | **Disenchant**          | Converts safely back to dicts             |
 | **JSON caution**        | JSON does not support circular references |
-
----
-
-## Next Steps
-
-* Learn how to **[Convert Back to Dict](Converting-Back-to-Dict)** safely with `disenchant()`
-* Explore **[Serialization](Serialization)** for saving and restoring MagiDicts
-* Check out the **[Performance Guide](Performance-Guide)** for optimization tips when working with large or recursive structures

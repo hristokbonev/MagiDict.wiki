@@ -21,13 +21,13 @@ data = {
 
 md = MagiDict(data)
 
-print(md.users[0].name)           # 'Alice'
-print(md.users[1].profile.active) # False
+print(md['users.0.profile.active'])  # True
+print(md['users.1.profile.active'])  # False
 ```
 
-✅ No extra wrapping
-✅ Safe attribute access inside lists
-✅ Works for any nesting depth
+✅ No extra wrapping <br>
+✅ Safe attribute access inside lists <br>
+✅ Works for any nesting depth <br>
 
 ---
 
@@ -35,8 +35,8 @@ print(md.users[1].profile.active) # False
 
 MagiDict automatically handles recursive conversion for these types:
 
-| Collection Type       | Example                      | Supported            |
-| --------------------- | ---------------------------- | -------------------- |
+| Collection Type       | Example                      | Supported             |
+| --------------------- | ---------------------------- | --------------------- |
 | `list`                | `[{'key': 'value'}]`         | ✅                    |
 | `tuple`               | `({'a': 1}, {'b': 2})`       | ✅                    |
 | `set` / `frozenset`   | `{('x', 1), ('y', 2)}`       | ✅                    |
@@ -57,15 +57,6 @@ print(md.users[0].name)  # 'Alice'
 print(md.users[1].name)  # 'Keanu'
 ```
 
-Or safely using tuple-based paths:
-
-```python
-print(md['users', 0, 'profile', 'active'])  # True
-print(md['users', 2, 'profile', 'active'])  # MagiDict({})
-```
-
-If an index is out of range, MagiDict will return an **empty MagiDict** instead of raising `IndexError`.
-
 ---
 
 ## Dot Strings for Nested Collections
@@ -74,16 +65,14 @@ MagiDict lets you access nested values inside lists using **dot strings** within
 
 ```python
 print(md['users.0.profile.active'])  # True
-print(md['users.1.name'])            # 'Keanu'
+print(md['users.1.name'])  # 'Keanu'
 ```
 
-If you try to access a non-existent item, you’ll get the expected Python errors for strict mode:
+MagiDict will return None for out-of-bounds indices instead of raising an error:
 
 ```python
-md['users.5.name']  # ❌ IndexError
+md['users.5.name']  # None
 ```
-
-This gives you control over when you want **strict** versus **safe** behavior.
 
 ---
 
@@ -108,7 +97,6 @@ md = MagiDict(data)
 
 print(md.projects[0].title)                    # 'AI Research'
 print(md.projects[0].contributors[1].name)     # 'Keanu'
-print(md['projects', 0, 'contributors', 2])    # MagiDict({})
 ```
 
 Everything inside is recursively converted, meaning you can use attribute-style access at any level.
@@ -146,8 +134,8 @@ restored = pickle.loads(serialized)
 print(restored.users[1].name)  # 'Keanu'
 ```
 
-✅ Preserves structure
-✅ Safe for serialization
+✅ Preserves structure <br>
+✅ Safe for serialization <br>
 ✅ Handles recursive and circular data
 
 ---
@@ -168,42 +156,10 @@ Protected empty MagiDicts exist to prevent you from accidentally mutating paths 
 
 ## Summary
 
-✅ Automatic recursive conversion for lists, tuples, sets, and namedtuples
-✅ Safe access via dot strings, tuples, or indices
-✅ Read-only placeholders for missing data
-✅ Full support for deepcopy and pickling
-✅ No manual wrapping required
+✅ Automatic recursive conversion for lists, tuples, sets, and namedtuples <br>
+✅ Safe access via dot strings and indices <br>
+✅ Read-only placeholders for missing data <br>
+✅ Full support for deepcopy and pickling <br>
+✅ No manual wrapping required <br>
 
 ---
-
-## Example: API Response Parsing
-
-```python
-from magidict import MagiDict
-
-response = MagiDict({
-    'data': [
-        {'id': 1, 'attributes': {'name': 'Alice', 'role': 'Engineer'}},
-        {'id': 2, 'attributes': {'name': 'Keanu', 'role': 'Actor'}}
-    ]
-})
-
-# Safe, readable, and error-free access
-for user in response.data:
-    print(f"{user.attributes.name} - {user.attributes.role}")
-```
-
-Output:
-
-```
-Alice - Engineer
-Keanu - Actor
-```
-
----
-
-## Next Steps
-
-* Learn about **[Serialization](Serialization)** for saving and loading MagiDict objects
-* Explore **[Circular References](Circular-References)** to see how MagiDict handles recursive data
-* See how to **[Convert Back to Dict](Converting-Back-to-Dict)** with `disenchant()`

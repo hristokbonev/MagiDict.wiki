@@ -24,40 +24,40 @@ print(md.user.settings.theme.dark_mode)  # MagiDict({})
 ## Navigation
 
 ### Getting Started
+
 - **[Installation](Installation)**
 - **[Quick Start Guide](Quick-Start-Guide)**
-- **[Basic Usage](Basic-Usage)**
 
 ### Core Features
+
 - **[Attribute Access](Attribute-Access)**
 - **[Advanced Access Patterns](Advanced-Access-Patterns)**
 - **[Safe Access Methods](Safe-Access-Methods)**
 - **[Recursive Conversion](Recursive-Conversion)**
+
 ### Advanced Topics
+
 - **[Working with Collections](Working-with-Collections)**
 - **[Serialization](Serialization)**
 - **[Circular References](Circular-References)**
 - **[Converting Back to Dict](Converting-Back-to-Dict)**
 
 ### Reference
+
 - **[API Reference](API-Reference)**
 - **[Utility Functions](Utility-Functions)**
 - **[Caveats and Limitations](Caveats-and-Limitations)**
 
 ### Guides
+
 - **[Best Practices](Best-Practices)**
 - **[Performance Guide](Performance-Guide)**
-- **[Migration Guide](Migration-Guide)**
 - **[Troubleshooting](Troubleshooting)**
-
-### Use Cases
-- **[Configuration Management](Use-Case-Configuration-Management)**
-- **[API Response Handling](Use-Case-API-Response-Handling)**
-- **[Data Exploration](Use-Case-Data-Exploration)**
 
 ## Why MagiDict?
 
 ### The Problem
+
 ```python
 # Traditional dict access is verbose and error-prone
 config = {'database': {'connection': {'host': 'localhost'}}}
@@ -65,6 +65,7 @@ host = config.get('database', {}).get('connection', {}).get('host', 'unknown')
 ```
 
 ### The Solution
+
 ```python
 # MagiDict makes it clean and safe
 config = MagiDict({'database': {'connection': {'host': 'localhost'}}})
@@ -82,7 +83,7 @@ host = config.database.connection.host or 'unknown'
 ✅ **Pickle & deepcopy support** - Full serialization support  
 ✅ **Circular reference handling** - No infinite loops  
 ✅ **Type preservation** - Maintains data integrity  
-✅ **Auto-completion friendly** - Works with IDEs and notebooks  
+✅ **Auto-completion friendly** - Works with IDEs and notebooks
 
 ## Quick Links
 

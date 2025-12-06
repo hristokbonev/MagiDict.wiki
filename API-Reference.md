@@ -42,80 +42,6 @@ md = MagiDict()
 
 ### Access Methods
 
-#### `__getitem__(keys)`
-
-Standard dictionary item access with extended functionality.
-
-**Parameters:**
-
-- `keys`: Can be:
-  - Single key (standard dict behavior)
-  - String with dots for nested access
-  - List/tuple of keys for safe nested access
-
-**Returns:** The value at the specified key(s)
-
-**Raises:**
-
-- `KeyError`: When key doesn't exist (single key or dot notation)
-- `IndexError`: When list index is out of bounds (dot notation)
-
-**Examples:**
-
-```python
-md = MagiDict({
-    'user': {'name': 'Alice'},
-    'items': [{'id': 1}, {'id': 2}]
-})
-
-# Standard access
-md['user']              # {'name': 'Alice'}
-
-# Dot notation in brackets
-md['user.name']         # 'Alice'
-md['items.0.id']        # 1
-
-# Tuple/list access (safe - returns empty MagiDict on error)
-md['user', 'name']      # 'Alice'
-md['user', 'email']     # MagiDict({})
-md['items', 5, 'id']    # MagiDict({})
-```
-
-#### `__getattr__(name)`
-
-Enables attribute-style access to dictionary keys.
-
-**Parameters:**
-
-- `name`: String key to access
-
-**Returns:**
-
-- The value if key exists and is not `None`
-- Empty `MagiDict` if key doesn't exist
-- Empty `MagiDict` if value is `None` (for safe chaining)
-
-**Examples:**
-
-```python
-md = MagiDict({
-    'name': 'Alice',
-    'nickname': None,
-    'nested': {'value': 42}
-})
-
-md.name                    # 'Alice'
-md.email                   # MagiDict({}) - missing
-md.nickname                # MagiDict({}) - None value
-md.nickname.stage_name     # MagiDict({}) - safe chaining
-md.nested.value            # 42
-```
-
-**Special Attributes:**
-
-- `_from_none`: Boolean flag indicating if MagiDict was created from `None`
-- `_from_missing`: Boolean flag indicating if MagiDict was created from missing key
-
 #### `mget(key, default=...)`
 
 Safe get method that returns empty MagiDict for missing keys or None values.
@@ -158,171 +84,6 @@ md.mg('key')           # Same as md.mget('key')
 md.mg('key', 'default') # Same as md.mget('key', 'default')
 ```
 
-#### `strict_get(*keys)`
-
-Strict get method that raises `KeyError` for missing keys and returns `None` for keys with `None` values.
-**Parameters:**
-
-- `*keys`: Sequence of keys for nested access (supports tuple keys)
-  **Returns:**
-- The value if all keys exist
-- `None` if the final key exists but its value is `None`
-- Raises `KeyError` if any key in the sequence is missing
-  **Examples:**
-
-```python
-md = MagiDict({
-    'user': {'name': 'Alice', 'age': None},
-    ('tuple', 'key'): 'value'
-})
-md.strict_get('user')            # MagiDict({'name': 'Alice', 'age': None})
-md.strict_get('user', 'name')    # 'Alice'
-md.strict_get('user', 'age')     # None
-md.strict_get('missing')         # Raises KeyError
-md.strict_get(('tuple', 'key'))  # 'value'
-md.strict_get(('tuple', 'missing')) # Raises KeyError
-```
-
-#### `sg(*keys)`
-
-Shorthand alias for `strict_get()`. Identical functionality.
-**Examples:**
-
-````python
-md.sg('user')            # Same as md.strict_get('user')
-md.sg('user', 'name')    # Same as md.strict_get('user', 'name')
----
-
-### Modification Methods
-
-#### `__setitem__(key, value)`
-
-Sets a key-value pair. Automatically converts nested dicts to MagiDict.
-
-**Parameters:**
-- `key`: Key to set
-- `value`: Value to set (nested dicts auto-converted)
-
-**Raises:**
-- `TypeError`: If called on protected empty MagiDict (from None/missing)
-
-**Examples:**
-
-```python
-md = MagiDict()
-md['name'] = 'Alice'
-md['nested'] = {'key': 'value'}  # Auto-converts to MagiDict
-md.nested.key  # 'value'
-````
-
-#### `__delitem__(key)`
-
-Deletes a key from the dictionary.
-
-**Parameters:**
-
-- `key`: Key to delete
-
-**Raises:**
-
-- `KeyError`: If key doesn't exist
-- `TypeError`: If called on protected empty MagiDict
-
-**Examples:**
-
-```python
-md = MagiDict({'name': 'Alice', 'age': 30})
-del md['age']
-'age' in md  # False
-```
-
-#### `update(*args, **kwargs)`
-
-Updates the dictionary with key-value pairs. Auto-converts nested dicts.
-
-**Parameters:**
-
-- Same as `dict.update()`
-
-**Raises:**
-
-- `TypeError`: If called on protected empty MagiDict
-
-**Examples:**
-
-```python
-md = MagiDict({'a': 1})
-md.update({'b': 2, 'c': 3})
-md.update(d=4, e=5)
-```
-
-#### `setdefault(key, default=None)`
-
-Gets value or sets default if key doesn't exist.
-
-**Parameters:**
-
-- `key`: Key to get/set
-- `default`: Default value (auto-converted if dict)
-
-**Returns:** Value at key, or default if key didn't exist
-
-**Raises:**
-
-- `TypeError`: If called on protected empty MagiDict
-
-**Examples:**
-
-```python
-md = MagiDict({'a': 1})
-md.setdefault('a', 10)  # 1 (already exists)
-md.setdefault('b', 2)   # 2 (newly set)
-```
-
-#### `pop(key, *args)`
-
-Removes and returns value at key.
-
-**Parameters:**
-
-- `key`: Key to pop
-- `*args`: Optional default value
-
-**Returns:** Value at key, or default if provided
-
-**Raises:**
-
-- `KeyError`: If key doesn't exist and no default
-- `TypeError`: If called on protected empty MagiDict
-
-**Examples:**
-
-```python
-md = MagiDict({'a': 1, 'b': 2})
-md.pop('a')           # 1
-md.pop('c', 'default') # 'default'
-md.pop('d')           # KeyError
-```
-
-#### `popitem()`
-
-Removes and returns arbitrary (key, value) pair.
-
-**Returns:** Tuple of (key, value)
-
-**Raises:**
-
-- `KeyError`: If dict is empty
-- `TypeError`: If called on protected empty MagiDict
-
-#### `clear()`
-
-Removes all items from the dictionary.
-
-**Raises:**
-
-- `TypeError`: If called on protected empty MagiDict
-
 ---
 
 ### Conversion Methods
@@ -355,160 +116,109 @@ type(regular['user']['contacts'])  # <class 'dict'>
 - Preserves all data types
 - Recursively processes all nested structures
 
-#### `copy()`
+---
 
-Creates a shallow copy of the MagiDict.
+### Modification Methods
 
-**Returns:** New `MagiDict` instance
+#### `filter(predicate)`
+
+Returns a new MagiDict containing only items that satisfy the given predicate function.
+
+**Parameters:**
+
+- `predicate`: A function that takes a key and value, returning `True` to include the item or `False` to exclude it. If `None`, includes items whose values are not None.
+
+**Returns:** A new `MagiDict` instance with filtered items
 
 **Examples:**
 
 ```python
-md1 = MagiDict({'a': 1, 'b': {'c': 2}})
-md2 = md1.copy()
+md = MagiDict({
+    'name': 'Alice',
+    'age': None,
+    'email': '',
+    'city': 'Wonderland'
+})
 
-md2['a'] = 10
-md1['a']  # 1 (unchanged)
+# Filter out items with None values
+filtered_md = md.filter(None)
+# Result: MagiDict({'name': 'Alice', 'email': '', 'city': 'Wonderland'})
 
-md2['b']['c'] = 20
-md1['b']['c']  # 20 (shallow copy - nested objects shared)
+# Filter items where value length > 5
+filtered_md = md.filter(lambda k, v: isinstance(v, str) and len(v) > 5)
+# Result: MagiDict({'country': 'Wonderland'})
 ```
-
-**Note:** Special flags (`_from_none`, `_from_missing`) are preserved.
 
 ---
 
-### Standard Dict Methods
+### Lookup Methods
 
-All standard dictionary methods are supported:
+#### `search_key(key)`
 
-#### `keys()`
-
-Returns a view of dictionary keys.
-
-```python
-md = MagiDict({'a': 1, 'b': 2})
-md.keys()  # dict_keys(['a', 'b'])
-```
-
-#### `values()`
-
-Returns a view of dictionary values.
-
-```python
-md.values()  # dict_values([1, 2])
-```
-
-#### `items()`
-
-Returns a view of (key, value) pairs.
-
-```python
-md.items()  # dict_items([('a', 1), ('b', 2)])
-```
-
-#### `get(key, default=None)`
-
-Standard dict get method.
-
-```python
-md.get('a')        # 1
-md.get('z', 'def') # 'def'
-```
-
-**Note:** This is the standard dict `get()`, not the MagiDict `mget()`.
-
-#### `__contains__(key)`
-
-Check if key exists (via `in` operator).
-
-```python
-'a' in md  # True
-'z' in md  # False
-```
-
-#### `__len__()`
-
-Returns number of items.
-
-```python
-len(md)  # 2
-```
-
-#### `__iter__()`
-
-Iterates over keys.
-
-```python
-for key in md:
-    print(key)
-```
-
-#### `fromkeys(seq, value=None)`
-
-Class method to create dict from sequence of keys.
+Recursively searches for the first occurrence of the specified key in the MagiDict and its nested structures.
 
 **Parameters:**
 
-- `seq`: Sequence of keys
-- `value`: Value for all keys (auto-converted if dict)
+- `key`: The key to search for
 
-**Returns:** New `MagiDict`
+**Returns:**
+
+- The value associated with the first occurrence of the key, or `None` if not found
+
+**Examples:**
 
 ```python
-md = MagiDict.fromkeys(['a', 'b', 'c'], 0)
-# MagiDict({'a': 0, 'b': 0, 'c': 0})
+md = MagiDict({
+    'user': {
+        'name': 'Alice',
+        'details': {
+            'age': 30,
+            'email': ''
+        }
+    },
+    'settings': {
+        'theme': 'dark',
+        'email': ''
+    }
+})
+md.search_key('email')  # '' (from user.details)
+md.search_key('age')    # 30
+md.search_key('theme')  # 'dark'
+md.search_key('missing') # None
 ```
 
----
+#### `search_keys(key)`
 
-### Special Methods
+Recursively searches for all occurrences of the specified key in the MagiDict and its nested structures.
 
-#### `__repr__()`
+**Parameters:**
 
-String representation of MagiDict.
+- `key`: The key to search for
 
-```python
-md = MagiDict({'a': 1})
-repr(md)  # "MagiDict({'a': 1})"
-```
+**Returns:**
 
-#### `__dir__()`
+- A list of all values associated with the specified key, or an empty list if not found
 
-Provides auto-completion support.
-
-**Returns:** List of available attributes including:
-
-- Dictionary keys (if valid identifiers)
-- Class methods
-- Instance attributes
-- Dict methods
-
-#### `__deepcopy__(memo)`
-
-Supports deep copying.
+**Examples:**
 
 ```python
-from copy import deepcopy
-
-md1 = MagiDict({'a': {'b': 1}})
-md2 = deepcopy(md1)
-
-md2['a']['b'] = 2
-md1['a']['b']  # 1 (unchanged)
-```
-
-#### `__getstate__()` / `__setstate__(state)`
-
-Pickle support.
-
-```python
-import pickle
-
-md = MagiDict({'data': 'value'})
-pickled = pickle.dumps(md)
-restored = pickle.loads(pickled)
-restored.data  # 'value'
+md = MagiDict({
+    'user': {
+        'name': 'Alice',
+        'details': {
+            'age': 30,
+            'email': ''
+        }
+    },
+    'settings': {
+        'theme': 'dark',
+        'email': ''
+    }
+})
+md.search_keys('email')  # ['', ''] (from user.details and settings)
+md.search_keys('age')    # [30]
+md.search_keys('theme')  # ['dark']
+md.search_keys('missing') # []
 ```
 
 ---
@@ -687,13 +397,3 @@ data: MagiDict = MagiDict({'key': 'value'})
 ```
 
 **Note:** Due to dynamic attribute access, full type checking for nested attributes is limited. Consider using `# type: ignore` for complex nested access if needed.
-
----
-
-## Performance Notes
-
-- **Access**: Dot notation (`md.key`) is slightly slower than bracket notation (`md['key']`)
-- **Creation**: Initial conversion has overhead for deeply nested structures
-- **Memory**: MagiDict instances use slightly more memory than regular dicts due to class overhead
-- **Best for**: Configuration, API responses, data exploration
-- **Avoid for**: High-performance loops, large-scale data processing

@@ -37,8 +37,8 @@ md = MagiDict({'user': {'name': 'Alice'}})
 print(md.user.settings.theme.dark_mode)  # MagiDict({})
 ```
 
-✅ No `KeyError`
-✅ No `AttributeError`
+✅ No `KeyError` <br>
+✅ No `AttributeError` <br>
 ✅ No crashes
 
 You can safely test for values, even when they don’t exist:
@@ -114,35 +114,6 @@ This is especially useful when distinguishing between:
 
 ---
 
-## Safe Access with Tuples and Lists
-
-MagiDict supports **tuple** and **list** key paths for safe nested access.
-
-If any key in the sequence doesn’t exist, you’ll get an empty MagiDict instead of an error.
-
-```python
-md = MagiDict({
-    'users': [{'name': 'Alice'}, {'name': 'Keanu'}]
-})
-
-print(md['users', 0, 'name'])  # 'Alice'
-print(md['users', 2, 'name'])  # MagiDict({})
-```
-
-This is great for programmatic key navigation, especially with dynamic structures like API responses or user data.
-
----
-
-## Strict Access with `strict_get()`
-
-For cases where you want to enforce the presence of a tuple key and raise an error if it’s missing, use `strict_get()` or its shorthand `sg()`.
-
-```python
-md = MagiDict({('user', 'name'): 'Alice'})
-print(md.strict_get('user', 'name'))  # 'Alice'
-print(md.sg('user', 'age'))            # Raises KeyError
-```
-
 ## Protected Empty MagiDicts
 
 Empty MagiDicts returned from missing or `None` values are **read-only** by design.
@@ -154,63 +125,17 @@ md = MagiDict({'user': None})
 md.user['name'] = 'Alice'  # ❌ TypeError
 ```
 
-✅ Safe from silent overwrites
-✅ Prevents accidental mutations
+✅ Safe from silent overwrites <br>
+✅ Prevents accidental mutations <br>
 ✅ Encourages explicit handling of missing data
 
 If you really need to modify such a structure, you can use the standard `dict` API directly — but it’s discouraged.
 
 ---
 
-## Best Practices
-
-✅ Use `mget()` for keys that may be invalid or dynamic (e.g. `"1-key"`, `"my key"`)
-✅ Use `none()` when you need to interpret empty MagiDicts as `None`
-✅ Don’t modify protected empty MagiDicts — treat them as placeholders
-✅ Combine safe access with standard `if` checks for clarity
-
----
-
-## Example: Complete Safety in Action
-
-```python
-from magidict import MagiDict, none
-
-config = MagiDict({
-    'app': {
-        'settings': {
-            'theme': None
-        }
-    }
-})
-
-# Safe access
-theme = config.app.settings.theme.color  # MagiDict({})
-
-# Convert safely back to None
-print(none(theme))  # None
-
-# Provide a default with mget
-default_theme = config.mget('theme', 'light')
-print(default_theme)  # 'light'
-```
-
-Even if entire sections of your data are missing or `None`, your code will never crash.
-
----
-
 ## Summary
 
-✅ `mget()` — safe key access with optional default
-✅ `mg()` — shorthand alias for `mget()`
-✅ `none()` — converts empty MagiDicts back to real `None`
-✅ Protected empty MagiDicts prevent unsafe writes
-✅ Tuple/list keys enable safe multi-level access
-
----
-
-## Next Steps
-
-- Learn about **[Recursive Conversion](Recursive-Conversion)** to see how MagiDict handles nested structures automatically
-- Explore **[Working with Collections](Working-with-Collections)** for lists, tuples, and sequences
-- Check out **[Converting Back to Dict](Converting-Back-to-Dict)** to switch back to standard Python dicts?
+✅ `mget()` — safe key access with optional default <br>
+✅ `mg()` — shorthand alias for `mget()` <br>
+✅ `none()` — converts empty MagiDicts back to real `None` <br>
+✅ Protected empty MagiDicts prevent unsafe writes <br>

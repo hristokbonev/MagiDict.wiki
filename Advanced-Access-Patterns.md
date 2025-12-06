@@ -25,72 +25,35 @@ print(md['users.1.id'])    # 2
 
 ### Behavior
 
-* Works with **both dict keys and list indices**.
-* Missing keys raise `KeyError`, and invalid indices raise `IndexError`, just like standard dict/list behavior.
+- Works with **both dict keys and list indices**.
+- Missing keys and invalid indices return `None`.
 
 ```python
-md['users.2.name']   # ❌ IndexError
-md['users.0.email']  # ❌ KeyError
+md['users.2.name']   # None
+md['users.0.email']  # None
 ```
 
-This pattern is ideal when you want **explicit error feedback** for debugging or validation.
+This pattern is ideal when you want **safe access** and are okay with `None` for missing data.
 
 ---
-
-## Tuple and List Key Paths
-
-For **safe nested access**, you can use a **tuple or list** of keys instead.
-If any key or index is missing, MagiDict returns an **empty MagiDict** instead of raising an error.
-
-```python
-md = MagiDict({
-    'users': [
-        {'name': 'Alice', 'id': 1},
-        {'name': 'Keanu', 'id': 2}
-    ]
-})
-
-print(md['users', 0, 'name'])   # 'Alice'
-print(md['users', 1, 'id'])     # 2
-print(md['users', 2, 'name'])   # MagiDict({})
-print(md['users', 0, 'email'])  # MagiDict({})
-```
 
 ### Why Use It?
 
-* Safe chaining — no try/except needed
-* Works with mixed lists and dicts
-* Perfect for data exploration or uncertain structures (like JSON APIs)
-
----
-
-## Tuple Key Priority
-
-If your dictionary actually contains a **tuple key**, MagiDict will prioritize that exact key before treating it as a path.
-
-```python
-md = MagiDict({
-    ('users', 0, 'name'): 'Overridden',
-    'users': [{'name': 'Alice'}]
-})
-
-print(md['users', 0, 'name'])  # 'Overridden'
-```
-
-This ensures backward compatibility with dicts that use tuples as literal keys.
+- Safe chaining — no try/except needed
+- Works with mixed lists and dicts
+- Perfect for data exploration or uncertain structures (like JSON APIs)
 
 ---
 
 ## Mixing Access Styles
 
-You can mix and match **dot access**, **bracket access**, and **tuple access** in the same expression.
+You can mix and match **dot access** and **bracket access** in the same expression.
 MagiDict doesn’t restrict you to one style.
 
 ```python
 md = MagiDict({'user': {'profile': {'name': 'Alice', 'age': 30}}})
 
 print(md.user['profile'].name)         # 'Alice'
-print(md['user', 'profile', 'age'])    # 30
 print(md['user.profile.age'])          # 30
 ```
 
@@ -100,12 +63,11 @@ This flexibility lets you use whichever syntax best fits your situation.
 
 ## When to Use Which Pattern
 
-| Pattern              | Example                         | Raises Errors? | Use Case                   |
-| -------------------- | ------------------------------- | -------------- | -------------------------- |
-| **Attribute access** | `md.user.profile.name`          | ❌ No           | Safe, clean navigation     |
-| **Dot string**       | `md['user.profile.name']`       | ✅ Yes          | Strict lookups, validation |
-| **Tuple/list**       | `md['user', 'profile', 'name']` | ❌ No           | Safe, dynamic access       |
-| **Bracket**          | `md['user']['profile']['name']` | ✅ Yes          | Standard dict access       |
+| Pattern              | Example                         | Raises Errors? | Use Case               |
+| -------------------- | ------------------------------- | -------------- | ---------------------- |
+| **Attribute access** | `md.user.profile.name`          | ❌ No          | Safe, clean navigation |
+| **Dot string**       | `md['user.profile.name']`       | ❌ No          | Safe, explicit lookups |
+| **Bracket**          | `md['user']['profile']['name']` | ✅ Yes         | Standard dict access   |
 
 ---
 
@@ -113,8 +75,8 @@ This flexibility lets you use whichever syntax best fits your situation.
 
 ### Invalid Keys
 
-* Keys that aren’t valid Python identifiers (e.g. contain spaces, dashes, or start with a digit) **can’t** be accessed with dot notation.
-* Use bracket or tuple access instead:
+- Keys that aren’t valid Python identifiers (e.g. contain spaces, dashes, or start with a digit) **can’t** be accessed with dot notation.
+- Use bracket access instead:
 
 ```python
 md = MagiDict({'1-key': 'value', 'my key': 'another'})
@@ -134,44 +96,9 @@ md.user['name'] = 'Alice'  # ❌ TypeError
 
 ---
 
-## Example: Real-World Pattern Mix
-
-```python
-data = MagiDict({
-    'api': {
-        'response': [
-            {'status': 'ok', 'code': 200},
-            {'status': 'error', 'code': 500}
-        ]
-    }
-})
-
-# Attribute-style for readability
-print(data.api.response[0].status)  # 'ok'
-
-# Tuple style for safe traversal
-print(data['api', 'response', 1, 'error', 'message'])  # MagiDict({})
-
-# Dot string for strict lookup
-print(data['api.response.1.code'])  # 500
-```
-
-Each method works seamlessly together — you choose between **strictness** and **safety** depending on context.
-
----
-
 ## Summary
 
-✅ Dot strings for quick, explicit lookups
-✅ Tuples/lists for safe nested traversal
-✅ Attribute access for clean chaining
-✅ Automatic handling of mixed structures
-✅ Fully compatible with standard dict syntax
-
----
-
-## Next Steps
-
-* Learn more about **[Safe Access Methods](Safe-Access-Methods)** for controlled fallbacks
-* Explore **[Recursive Conversion](Recursive-Conversion)** to understand how MagiDict handles nested structures
-* Read about **[Working with Collections](Working-with-Collections)** for lists, tuples, and sets
+✅ Dot strings for quick, explicit lookups <br>
+✅ Attribute access for clean chaining <br>
+✅ Automatic handling of mixed structures <br>
+✅ Fully compatible with standard dict syntax <br>

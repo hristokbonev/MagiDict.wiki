@@ -18,10 +18,6 @@ md.user['name'] = 'Alice'  # TypeError!
 ```python
 # Initialize the structure first
 md['user'] = {'name': 'Alice'}
-
-# Or check and initialize
-if 'user' not in md or md['user'] is None:
-    md['user'] = {}
 md['user']['name'] = 'Alice'
 ```
 
@@ -97,10 +93,6 @@ md['nickname']  # None ✓
 # Use none() helper
 from magidict import none
 none(md.nickname)  # None ✓
-
-# Check for None
-if md['nickname'] is None:
-    print("It's None")
 ```
 
 ---
@@ -144,32 +136,14 @@ md['user']['email']  # KeyError!
 # Use dot notation (safe)
 md.user.email  # MagiDict({}) ✓
 
-# Use tuple access (safe)
-md['user', 'email']  # MagiDict({}) ✓
+# Use dot notation with brackets
+md['user.email']  # None ✓
 
 # Use standard get()
 md.get('user', {}).get('email')  # None ✓
 ```
 
 ---
-
-## Missing Tuple Key Doesn't Raise KeyError
-
-**Problem:**
-
-```python
-md = MagiDict({('user', 'name'): 'Alice'})
-md['user', 'age']  # MagiDict({}) - not KeyError!
-```
-
-**Why:** Tuple access is safe by default.
-**Fix:**
-
-```python
-# Use strict_get() to enforce presence
-md.strict_get('user', 'name')  # 'Alice' ✓
-md.strict_get('user', 'age')   # KeyError ✓
-```
 
 ## JSON Serialization Fails
 
@@ -385,23 +359,6 @@ regular = md.disenchant()
 pickled = pickle.dumps(regular)
 restored = pickle.loads(pickled)
 md_restored = enchant(restored)
-```
-
----
-
-## Circular References Causing Issues
-
-**Good news:** MagiDict handles circular references automatically!
-
-```python
-md = MagiDict({'name': 'root'})
-md['self'] = md  # Circular reference
-
-# All work fine
-md.self.name          # 'root' ✓
-md.disenchant()       # Works ✓
-deepcopy(md)          # Works ✓
-pickle.dumps(md)      # Works ✓
 ```
 
 ---

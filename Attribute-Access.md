@@ -1,4 +1,3 @@
-
 # Attribute Access
 
 MagiDict’s most powerful feature is **attribute-style access** — letting you navigate nested dictionaries using **dot notation** instead of brackets.
@@ -31,7 +30,7 @@ If any intermediate key doesn’t exist, you’ll simply get an **empty MagiDict
 ## Safe Chaining
 
 Missing or `None` values won’t break your code.
-MagiDict will always return a *safe*, empty MagiDict placeholder that allows continued chaining.
+MagiDict will always return a _safe_, empty MagiDict placeholder that allows continued chaining.
 
 ```python
 md = MagiDict({'user': {'name': 'Alice'}})
@@ -166,12 +165,4 @@ This ensures you never accidentally overwrite internal methods or attributes.
 | None value                | `md.user.nickname.stage_name`       | `MagiDict({})` |
 | Invalid key               | `md['1-key']` or `md.mget('1-key')` | `'value'`      |
 | Conflict with dict method | `md['items']` or `md.mget('items')` | `'value'`      |
-| Setting attributes        | ❌ Not allowed                       | Use brackets   |
-
----
-
-## Next Steps
-
-* Explore **[Advanced Access Patterns](Advanced-Access-Patterns)** to learn about tuples, dots, and list indices
-* Learn **[Safe Access Methods](Safe-Access-Methods)** for advanced control
-* Understand **[Recursive Conversion](Recursive-Conversion)** to see how MagiDict keeps everything consistent
+| Setting attributes        | ❌ Not allowed                      | Use brackets   |
