@@ -7,7 +7,7 @@ When your data includes arrays of dicts (like JSON responses or configuration li
 
 ## Automatic Conversion Inside Collections
 
-When you wrap a structure in a `MagiDict`, all dictionaries inside **lists**, **tuples**, or other collections** are automatically converted** to MagiDicts too.
+When you wrap a structure in a `MagiDict`, all dictionaries inside **lists**, **tuples**, or other **collections** are **automatically converted** to MagiDicts too.
 
 ```python
 from magidict import MagiDict

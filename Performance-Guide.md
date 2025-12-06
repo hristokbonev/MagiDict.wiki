@@ -3,8 +3,6 @@
 MagiDict is built for **convenience and safety**, not raw speed — but that doesn’t mean it’s slow.
 With a few best practices, you can achieve **excellent performance** while keeping your code clean and readable.
 
-This guide explains how MagiDict works internally, where the main performance trade-offs are, and how to optimize it for large or demanding workloads.
-
 ---
 
 ## Understanding MagiDict’s Overhead
@@ -18,6 +16,8 @@ MagiDict is a subclass of Python’s built-in `dict`, but it adds features such 
 
 Each of these features adds a small layer of logic on top of a normal dictionary.
 This means MagiDict is **slightly slower** than `dict` for low-level operations — but in most real-world scenarios, the difference is negligible.
+
+However, MagiDict's initialization and recursive conversion are very fast due to the core hooks being not only implemented in C, but also memoized.
 
 ---
 
